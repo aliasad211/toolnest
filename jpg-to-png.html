@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PNG Converter Online Free (Batch) | Toolnest</title>
+<meta name="description" content="Convert JPG or JPEG photos to PNG in your browser. Convert many files at once and download them as a ZIP. Free, fast and private.">
+<link rel="canonical" href="https://yourdomain.com/jpg-to-png.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "JPG to PNG Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert JPG or JPEG photos to PNG in your browser. Convert many files at once and download them as a ZIP. Free, fast and private."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will converting JPG to PNG improve the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. PNG keeps the picture exactly as it is now, without losing more detail, but it cannot bring back detail the JPG already lost. PNG files are also bigger than JPG files."}}, {"@type": "Question", "name": "Does JPG to PNG make the background transparent?", "acceptedAnswer": {"@type": "Answer", "text": "No, the background stays as it is. To remove it, use the free Background Remover, which saves a transparent PNG."}}, {"@type": "Question", "name": "How many images can I convert at once?", "acceptedAnswer": {"@type": "Answer", "text": "As many as your device can handle. Everything runs in your browser, and nothing is uploaded."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>JPG to PNG Converter</h1>
+    <p>Change JPG photos to PNG for editing, printing or design work, one file or a whole folder at once.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop images here or click to choose</strong>
+      <small>JPG or JPEG. Convert many at once. Nothing is uploaded.</small>
+      <input type="file" accept="image/*" multiple>
+    </div>
+    <div class="row">
+      <div class="field"><label for="to">Convert to</label>
+        <select id="to"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+      </div>
+      <div class="field" id="qWrap"><label for="q">Quality: <span id="qv">92</span>%</label><input type="range" id="q" min="40" max="100" value="92"></div>
+      <div class="field" id="bgWrap"><label for="bg">Fill transparent areas with</label><input type="color" id="bg" value="#ffffff"></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="thumbs" id="out"></div>
+    <div class="actions" id="allWrap" hidden><button class="btn" id="all">Download all (ZIP)</button><button class="btn secondary" id="clear">Clear</button></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to convert JPG to PNG</h2>
+    <ol>
+      <li>Drop one or more JPG photos into the box.</li>
+      <li>They are converted to PNG straight away.</li>
+      <li>Download each file, or click <b>Download all (ZIP)</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Will converting JPG to PNG improve the quality?</summary><p>No. PNG keeps the picture exactly as it is now, without losing more detail, but it cannot bring back detail the JPG already lost. PNG files are also bigger than JPG files.</p></details>
+    <details><summary>Does JPG to PNG make the background transparent?</summary><p>No, the background stays as it is. To remove it, use the free Background Remover, which saves a transparent PNG.</p></details>
+    <details><summary>How many images can I convert at once?</summary><p>As many as your device can handle. Everything runs in your browser, and nothing is uploaded.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let files = [], results = [];
+const MODE = 'png';
+
+function target(f) {
+  const v = $('to').value;
+  if (v !== 'auto') return v;
+  return typeOfFile(f) === 'image/webp' ? 'image/jpeg' : (webpSupported ? 'image/webp' : 'image/jpeg');
+}
+function sync() {
+  const v = $('to').value, lossy = v !== 'image/png';
+  $('qWrap').hidden = !lossy && v !== 'auto';
+  $('bgWrap').hidden = v === 'image/png' || v === 'image/webp';
+}
+if (!webpSupported) [...$('to').options].forEach(o => { if (o.value === 'image/webp') { o.disabled = true; o.textContent += ' (not supported in this browser)'; } });
+
+async function convertAll() {
+  if (!files.length) return;
+  setStatus(status, 'Converting…', 'info');
+  results = []; $('out').innerHTML = '';
+  let failed = 0;
+  for (const f of files) {
+    try {
+      const img = await loadImage(f), c = toCanvas(img), type = target(f);
+      const blob = await exportCanvas(c, type, $('q').value / 100, $('bg').value);
+      const name = baseName(f.name) + '.' + EXT[type];
+      results.push({ name, blob });
+      const fig = document.createElement('figure');
+      fig.innerHTML = `<img alt="" src="${URL.createObjectURL(blob)}"><figcaption>${escapeHtml(name)}<br>${fmtBytes(f.size)} → ${fmtBytes(blob.size)}<br>${c.width} × ${c.height}</figcaption><button class="btn small" style="margin-top:6px">Download</button>`;
+      fig.querySelector('button').onclick = () => downloadBlob(blob, name);
+      $('out').appendChild(fig);
+      URL.revokeObjectURL(img.src);
+    } catch (err) { failed++; }
+  }
+  $('allWrap').hidden = !results.length;
+  if (failed) setStatus(status, `${results.length} converted, ${failed} could not be read. HEIC iPhone photos only open in Safari; change the iPhone camera to "Most Compatible" or convert them on the phone first.`, 'warn');
+  else setStatus(status, `Done! ${results.length} image(s) converted. Download them one by one or all together.`, 'ok');
+}
+setupDrop($('drop'), fs => { files = fs.filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(f.name)); convertAll(); });
+$('to').onchange = () => { sync(); convertAll(); };
+$('q').oninput = () => { $('qv').textContent = $('q').value; };
+$('q').onchange = convertAll;
+$('bg').onchange = convertAll;
+$('all').onclick = () => results.length === 1 ? downloadBlob(results[0].blob, results[0].name) : zipBlobs(results, 'converted-images.zip');
+$('clear').onclick = () => { files = []; results = []; $('out').innerHTML = ''; $('allWrap').hidden = true; status.className = 'status'; };
+sync();
+</script>
+</body>
+</html>
