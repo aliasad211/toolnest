@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur Image Online Free: Blur Part of Photo | Toolnest</title>
+<meta name="description" content="Blur or pixelate a whole photo, only the parts you select (faces, number plates, addresses), or everything except your subject. Free, works on phones, no upload.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/blur-image.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blur Image", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Blur or pixelate a whole photo, only the parts you select (faces, number plates, addresses), or everything except your subject. Free, works on phones, no upload."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I blur the background of a photo?", "acceptedAnswer": {"@type": "Answer", "text": "Choose \"Everything except my selection\" and the Oval shape, then draw around the person or object. The rest of the photo is blurred, like portrait mode."}}, {"@type": "Question", "name": "Which effect hides text best?", "acceptedAnswer": {"@type": "Answer", "text": "For phone numbers, CNIC numbers and addresses, use Black box or a strong Pixelate. A light blur can sometimes still be read."}}, {"@type": "Question", "name": "Can I blur faces automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Face Blur tool finds faces in a photo for you and blurs them in one click."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens in your browser."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Blur Image</h1>
+    <p>Hide number plates, addresses, names or faces, or blur the background so your subject stands out.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop an image here or click to choose</strong>
+      <small>JPG, PNG, WebP. Nothing is uploaded.</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div id="work" hidden>
+      <div class="row" style="margin-top:0">
+        <div class="field" style="flex:3"><label>What to blur</label>
+          <div class="seg" id="mode">
+            <button type="button" class="on" data-v="areas">Only areas I select</button>
+            <button type="button" data-v="except">Everything except my selection</button>
+            <button type="button" data-v="all">Whole image</button>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="effect">Effect</label>
+          <select id="effect"><option value="blur">Blur</option><option value="pixelate">Pixelate (mosaic)</option><option value="black">Black box</option></select>
+        </div>
+        <div class="field"><label for="str">Strength: <span id="sv">40</span></label><input type="range" id="str" min="1" max="100" value="40"></div>
+        <div class="field"><label for="shape">Area shape</label>
+          <select id="shape"><option value="rect">Rectangle</option><option value="oval">Oval</option></select>
+        </div>
+      </div>
+      <p class="hint" id="tip">Drag on the picture to mark an area. Drag a box to move it, tap ✕ to remove it.</p>
+      <div id="stage"></div>
+      <div class="row">
+        <div class="field"><label for="fmt">Save as</label>
+          <select id="fmt"><option value="same">Same as original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+        </div>
+      </div>
+      <div class="actions"><button class="btn" id="go">Download blurred image</button><button class="btn secondary" id="clearR">Remove all areas</button><button class="btn secondary" id="other">Another image</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to blur part of an image</h2>
+    <ol>
+      <li>Choose a photo or screenshot.</li>
+      <li>Drag on the picture to mark each area to hide, such as a face, a phone number or a car's number plate.</li>
+      <li>Pick blur, pixelate or black box, set the strength and click <b>Download blurred image</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I blur the background of a photo?</summary><p>Choose "Everything except my selection" and the Oval shape, then draw around the person or object. The rest of the photo is blurred, like portrait mode.</p></details>
+    <details><summary>Which effect hides text best?</summary><p>For phone numbers, CNIC numbers and addresses, use Black box or a strong Pixelate. A light blur can sometimes still be read.</p></details>
+    <details><summary>Can I blur faces automatically?</summary><p>Yes. The Face Blur tool finds faces in a photo for you and blurs them in one click.</p></details>
+    <details><summary>Is my photo uploaded?</summary><p>No. Everything happens in your browser.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, src, preview, mode = 'areas', k = 1;
+const editor = new RegionEditor($('stage'), () => refresh());
+
+function opts() { return { mode, effect: $('effect').value, strength: +$('str').value, oval: $('shape').value === 'oval' }; }
+function refresh() {
+  if (!preview) return;
+  const c = toCanvas(preview);
+  applyEffect(c, editor.rects, { ...opts(), k: 1 });
+  const keep = editor.rects; editor.show(c); editor.rects = keep; editor.draw();
+  $('stage').querySelector('.regions').hidden = mode === 'all';
+  $('tip').hidden = mode === 'all';
+}
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    src = toCanvas(await loadImage(file));
+    const s = Math.min(1, 1400 / Math.max(src.width, src.height));
+    preview = s < 1 ? hqResize(src, src.width * s, src.height * s) : toCanvas(src);
+    k = src.width / preview.width;
+    editor.setRects([]);
+    $('drop').hidden = true; $('work').hidden = false; status.className = 'status';
+    refresh();
+  } catch (err) { setStatus(status, err.message, 'err'); }
+});
+$('mode').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.v; [...$('mode').children].forEach(x => x.classList.toggle('on', x === b)); refresh();
+};
+$('str').oninput = () => { $('sv').textContent = $('str').value; };
+$('str').onchange = refresh; $('effect').onchange = refresh; $('shape').onchange = refresh;
+$('clearR').onclick = () => { editor.setRects([]); refresh(); };
+$('other').onclick = () => { $('work').hidden = true; $('drop').hidden = false; preview = null; status.className = 'status'; };
+$('go').onclick = async () => {
+  if (mode === 'areas' && !editor.rects.length) return setStatus(status, 'Drag on the picture to mark at least one area first.', 'warn');
+  setStatus(status, 'Working…', 'info');
+  await new Promise(r => setTimeout(r, 30));
+  const c = applyEffect(toCanvas(src), editor.rects, { ...opts(), k });
+  const type = $('fmt').value === 'same' ? typeOfFile(file) : $('fmt').value;
+  const blob = await exportCanvas(c, type, 0.92);
+  downloadBlob(blob, `${baseName(file.name)}-blurred.${EXT[type]}`);
+  setStatus(status, `Done! Saved ${c.width} × ${c.height} px (${fmtBytes(blob.size)}).`, 'ok');
+};
+</script>
+</body>
+</html>

@@ -30,6 +30,7 @@ const TOOLS = [
   { href: 'png-to-jpg.html', ic: 'arrow-left-right', name: 'PNG to JPG', cat: 'image', desc: 'Convert PNG to smaller JPG files with a clean background.' },
   { href: 'webp-converter.html', ic: 'repeat-2', name: 'WebP Converter', cat: 'image', desc: 'WebP to JPG or PNG, and JPG or PNG to WebP.' },
   { href: 'image-watermark.html', ic: 'copyright', name: 'Add Watermark to Photo', cat: 'image', desc: 'Put your name or logo on photos before you share them.' },
+  { href: 'blur-image.html', ic: 'blend', name: 'Blur Image', cat: 'image', desc: 'Blur or pixelate the whole photo or just some parts.' },
   { href: 'ai-image-metadata-remover.html', ic: 'sparkles', name: 'AI Image Metadata Remover', cat: 'ai', desc: 'Find and strip AI tags, C2PA and EXIF data from images.' },
   { href: 'word-counter.html', ic: 'whole-word', name: 'Word Counter', cat: 'study', desc: 'Count words, sentences and reading time (Urdu too).' },
 ];
