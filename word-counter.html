@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter: English &amp; Urdu Words | Toolnest</title>
+<meta name="description" content="Free word counter for essays, assignments and abstracts. Counts words, characters, sentences, paragraphs and reading time. Works with Urdu text.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/word-counter.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Word Counter</h1>
+    <p>Paste or type your text. Counts update as you type. Works for English and Urdu.</p>
+  </section>
+
+  <section class="tool-box">
+    <textarea id="txt" aria-label="Your text" placeholder="Paste your essay, assignment or abstract here…" dir="auto"></textarea>
+    <div class="stats">
+      <div class="stat"><b id="w">0</b><span>Words</span></div>
+      <div class="stat"><b id="c">0</b><span>Characters</span></div>
+      <div class="stat"><b id="cn">0</b><span>Without spaces</span></div>
+      <div class="stat"><b id="s">0</b><span>Sentences</span></div>
+      <div class="stat"><b id="p">0</b><span>Paragraphs</span></div>
+      <div class="stat"><b id="r">0 min</b><span>Reading time</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="limit">Word limit (optional)</label><input type="number" id="limit" placeholder="e.g. 250"></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="actions">
+      <button class="btn secondary" id="upper">UPPERCASE</button>
+      <button class="btn secondary" id="lower">lowercase</button>
+      <button class="btn secondary" id="title">Title Case</button>
+      <button class="btn secondary" id="lines">Remove line breaks</button>
+      <button class="btn secondary" id="copy">Copy text</button>
+    </div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>Why use a word counter?</h2>
+    <p>Essays, assignments, research abstracts and job applications often have a word limit. Set the limit above and the counter tells you when you go over it.</p>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does it count Urdu words correctly?</summary><p>Yes. Words are counted by the spaces between them, which works for Urdu, English and Roman Urdu.</p></details>
+    <details><summary>How is reading time calculated?</summary><p>It assumes an average reading speed of 200 words per minute.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script>
+const t = document.getElementById('txt');
+const status = document.getElementById('status');
+const $ = id => document.getElementById(id);
+
+function update() {
+  const v = t.value;
+  const words = v.trim() ? v.trim().split(/\s+/u).length : 0;
+  $('w').textContent = words.toLocaleString();
+  $('c').textContent = v.length.toLocaleString();
+  $('cn').textContent = v.replace(/\s/g, '').length.toLocaleString();
+  $('s').textContent = (v.match(/[^.!?۔؟]+[.!?۔؟]+/gu) || (v.trim() ? [v] : [])).length;
+  $('p').textContent = v.split(/\n\s*\n/).filter(x => x.trim()).length;
+  $('r').textContent = Math.max(words ? 1 : 0, Math.round(words / 200)) + ' min';
+  const lim = +$('limit').value;
+  if (lim) setStatus(status, words > lim ? `${words - lim} words over the limit` : `${lim - words} words left`, words > lim ? 'err' : 'ok');
+  else status.className = 'status';
+}
+t.addEventListener('input', update);
+$('limit').addEventListener('input', update);
+$('upper').onclick = () => { t.value = t.value.toUpperCase(); update(); };
+$('lower').onclick = () => { t.value = t.value.toLowerCase(); update(); };
+$('title').onclick = () => { t.value = t.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()); update(); };
+$('lines').onclick = () => { t.value = t.value.replace(/\s*\n\s*/g, ' '); update(); };
+$('copy').onclick = () => { navigator.clipboard.writeText(t.value); setStatus(status, 'Copied!', 'ok'); };
+</script>
+</body>
+</html>

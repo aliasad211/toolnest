@@ -22,6 +22,7 @@ const TOOLS = [
   { href: 'jpg-to-png.html', ic: 'arrow-right-left', name: 'JPG to PNG', cat: 'image', desc: 'Convert JPG photos to PNG, one or many at once.' },
   { href: 'png-to-jpg.html', ic: 'arrow-left-right', name: 'PNG to JPG', cat: 'image', desc: 'Convert PNG to smaller JPG files with a clean background.' },
   { href: 'ai-image-metadata-remover.html', ic: 'sparkles', name: 'AI Image Metadata Remover', cat: 'ai', desc: 'Find and strip AI tags, C2PA and EXIF data from images.' },
+  { href: 'word-counter.html', ic: 'whole-word', name: 'Word Counter', cat: 'study', desc: 'Count words, sentences and reading time (Urdu too).' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
