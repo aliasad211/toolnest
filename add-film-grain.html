@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Film Grain to Photos Online Free | Toolnest</title>
+<meta name="description" content="Add realistic film grain and noise to any image. Make smooth digital or AI images look like a real camera photo. Free, live preview, no upload.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/add-film-grain.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Add Film Grain to Image</h1>
+    <p>Very smooth images can look plastic. A little grain gives them the texture of a real camera photo.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop an image here or click to choose</strong>
+      <small>JPG, PNG, WebP</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div id="opts" hidden>
+      <div class="row">
+        <div class="field"><label for="amt">Grain strength: <span id="amtV">12</span></label><input type="range" id="amt" min="0" max="50" value="12"></div>
+        <div class="field"><label for="size">Grain size: <span id="sizeV">1</span></label><input type="range" id="size" min="1" max="3" value="1"></div>
+        <div class="field"><label for="vig">Vignette: <span id="vigV">0</span></label><input type="range" id="vig" min="0" max="60" value="0"></div>
+      </div>
+      <div class="row"><label class="check"><input type="checkbox" id="mono" checked> Black &amp; white grain (more natural)</label></div>
+      <canvas id="preview" class="preview-canvas"></canvas>
+      <div class="actions"><button class="btn" id="go">Download image</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to add grain to a photo</h2>
+    <ol>
+      <li>Choose your image.</li>
+      <li>Move the sliders and watch the live preview. Strength 8 to 15 looks natural.</li>
+      <li>Click <b>Download image</b> to save the full-size result.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is film grain?</summary><p>Grain is the small random texture seen in photos from film and real camera sensors. Adding a little makes digital images feel more organic.</p></details>
+    <details><summary>Is the downloaded image full size?</summary><p>Yes. The preview is smaller for speed, but the download uses the original resolution.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script>
+let img, file;
+const preview = document.getElementById('preview');
+const ids = ['amt', 'size', 'vig'];
+const status = document.getElementById('status');
+
+function applyGrain(canvas, srcImg, scaleFactor) {
+  const w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(srcImg, 0, 0, w, h);
+  const amt = +document.getElementById('amt').value;
+  const size = Math.max(1, Math.round(+document.getElementById('size').value * scaleFactor));
+  const vig = +document.getElementById('vig').value / 100;
+  const mono = document.getElementById('mono').checked;
+  const d = ctx.getImageData(0, 0, w, h), p = d.data;
+  const cx = w / 2, cy = h / 2, maxR = Math.hypot(cx, cy);
+  // One noise value per size×size block gives bigger grain.
+  const bw = Math.ceil(w / size);
+  let rowNoise = new Float32Array(bw * 3);
+  for (let y = 0; y < h; y++) {
+    if (y % size === 0) for (let i = 0; i < rowNoise.length; i++) rowNoise[i] = (Math.random() - 0.5) * 2 * amt;
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, b = Math.floor(x / size) * 3;
+      const v = vig ? 1 - vig * Math.pow(Math.hypot(x - cx, y - cy) / maxR, 2) : 1;
+      p[i] = p[i] * v + rowNoise[b];
+      p[i + 1] = p[i + 1] * v + (mono ? rowNoise[b] : rowNoise[b + 1]);
+      p[i + 2] = p[i + 2] * v + (mono ? rowNoise[b] : rowNoise[b + 2]);
+    }
+  }
+  ctx.putImageData(d, 0, 0);
+}
+
+function drawPreview() {
+  if (!img) return;
+  const s = Math.min(1, 900 / img.naturalWidth);
+  preview.width = Math.round(img.naturalWidth * s);
+  preview.height = Math.round(img.naturalHeight * s);
+  applyGrain(preview, img, s);
+}
+ids.forEach(id => document.getElementById(id).addEventListener('input', e => {
+  document.getElementById(id + 'V').textContent = e.target.value; drawPreview();
+}));
+document.getElementById('mono').onchange = drawPreview;
+
+setupDrop(document.getElementById('drop'), async fs => {
+  file = fs[0];
+  try { img = await loadImage(file); document.getElementById('opts').hidden = false; drawPreview(); status.className = 'status'; }
+  catch (err) { setStatus(status, err.message, 'err'); }
+});
+
+document.getElementById('go').onclick = async () => {
+  setStatus(status, 'Creating full-size image…');
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  applyGrain(c, img, 1);
+  const type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+  downloadBlob(await canvasToBlob(c, type, 0.93), `${baseName(file.name)}-grain.${type === 'image/png' ? 'png' : 'jpg'}`);
+  setStatus(status, 'Done!', 'ok');
+};
+</script>
+</body>
+</html>
