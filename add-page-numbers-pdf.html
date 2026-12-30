@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Page Numbers to PDF Online Free | Toolnest</title>
+<meta name="description" content="Number the pages of a PDF for your assignment, thesis or report. Choose position, style (&quot;Page 1 of 10&quot;), start number and skip the cover page. Free, no upload.">
+<link rel="canonical" href="https://yourdomain.com/add-page-numbers-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Add Page Numbers to PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Number the pages of a PDF for your assignment, thesis or report. Choose position, style (\"Page 1 of 10\"), start number and skip the cover page. Free, no upload."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I skip the cover page in my thesis?", "acceptedAnswer": {"@type": "Answer", "text": "Set \"Start numbering from page\" to 2. If the second page should show 1, keep \"First number shown\" at 1. Set it to 2 if the cover should count as page 1."}}, {"@type": "Question", "name": "Can I use Roman numbers for the front pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run the tool once with the Roman style and \"Last page to number\" set to the end of your front pages. Then run it again on the new file with normal numbers starting after them."}}, {"@type": "Question", "name": "Do sideways (landscape or rotated) pages work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Toolnest places the number where the reader sees the bottom of the page, even on rotated pages."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Numbers are added inside your browser."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Add Page Numbers to PDF</h1>
+    <p>Number your assignment, thesis or report in seconds, and skip the cover page if you like.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. Nothing is uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="row">
+        <div class="field"><label for="pos">Position</label>
+          <select id="pos">
+            <option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="bl">Bottom left</option>
+            <option value="tc">Top centre</option><option value="tr">Top right</option><option value="tl">Top left</option>
+            <option value="out">Bottom, outside corner (for printed books)</option>
+          </select>
+        </div>
+        <div class="field"><label for="style">Style</label>
+          <select id="style">
+            <option value="{n}">1</option>
+            <option value="Page {n}">Page 1</option>
+            <option value="Page {n} of {t}">Page 1 of 10</option>
+            <option value="{n} / {t}">1 / 10</option>
+            <option value="- {n} -">- 1 -</option>
+            <option value="roman">i, ii, iii (Roman)</option>
+          </select>
+        </div>
+        <div class="field"><label for="fsize">Text size (pt)</label><input type="number" id="fsize" value="11" min="6" max="40"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="from">Start numbering from page</label><input type="number" id="from" value="1" min="1"></div>
+        <div class="field"><label for="start">First number shown</label><input type="number" id="start" value="1" min="0"></div>
+        <div class="field"><label for="to">Last page to number (empty = last)</label><input type="number" id="to" min="1" placeholder="Last page"></div>
+        <div class="field"><label for="margin">Distance from edge</label>
+          <select id="margin"><option value="20">Small</option><option value="32" selected>Normal</option><option value="48">Large</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <label class="check" for="bold"><input type="checkbox" id="bold"> Bold</label>
+        <label class="check" for="box"><input type="checkbox" id="box"> White box behind the number (for pages with dark footers)</label>
+      </div>
+      <div class="actions"><button class="btn" id="go">Add page numbers &amp; download</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to add page numbers to a PDF</h2>
+    <ol>
+      <li>Choose your PDF.</li>
+      <li>Pick the position and style. To skip a cover or title page, set <b>Start numbering from page</b> to 2.</li>
+      <li>Click <b>Add page numbers &amp; download</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I skip the cover page in my thesis?</summary><p>Set "Start numbering from page" to 2. If the second page should show 1, keep "First number shown" at 1. Set it to 2 if the cover should count as page 1.</p></details>
+    <details><summary>Can I use Roman numbers for the front pages?</summary><p>Yes. Run the tool once with the Roman style and "Last page to number" set to the end of your front pages. Then run it again on the new file with normal numbers starting after them.</p></details>
+    <details><summary>Do sideways (landscape or rotated) pages work?</summary><p>Yes. Toolnest places the number where the reader sees the bottom of the page, even on rotated pages.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. Numbers are added inside your browser.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file;
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    const d = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    $('info').textContent = `${file.name}: ${d.getPageCount()} page(s)`;
+    $('to').placeholder = 'Last page (' + d.getPageCount() + ')';
+    $('opts').hidden = false; status.className = 'status';
+  } catch (err) { setStatus(status, 'Could not open this PDF: ' + err.message, 'err'); }
+});
+
+function roman(n) {
+  if (n <= 0) return String(n);
+  const v = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']];
+  let s = ''; for (const [a, r] of v) while (n >= a) { s += r; n -= a; } return s;
+}
+
+function mapper(page) {
+  const b = page.getCropBox(), r = ((page.getRotation().angle % 360) + 360) % 360;
+  const vw = r % 180 ? b.height : b.width, vh = r % 180 ? b.width : b.height;
+  const to = (vx, vy) => r === 90 ? [b.x + b.width - vy, b.y + vx] : r === 180 ? [b.x + b.width - vx, b.y + b.height - vy] : r === 270 ? [b.x + vy, b.y + b.height - vx] : [b.x + vx, b.y + vy];
+  return { vw, vh, r, to };
+}
+
+$('go').onclick = async () => {
+  try {
+    const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    const font = await doc.embedFont($('bold').checked ? PDFLib.StandardFonts.HelveticaBold : PDFLib.StandardFonts.Helvetica);
+    const total = doc.getPageCount();
+    const from = Math.max(1, +$('from').value || 1), to = Math.min(total, +$('to').value || total);
+    if (from > to) throw new Error('"Start numbering from page" is after the last page.');
+    const start = +$('start').value || 0, style = $('style').value, size = +$('fsize').value || 11, mg = +$('margin').value;
+    const last = start + (to - from);
+    let pos = $('pos').value;
+    for (let i = from - 1; i < to; i++) {
+      const n = start + (i - from + 1);
+      const label = style === 'roman' ? roman(n) : style.replace('{n}', n).replace('{t}', last);
+      const page = doc.getPage(i), m = mapper(page);
+      const w = font.widthOfTextAtSize(label, size);
+      let p = pos;
+      if (pos === 'out') p = (i + 1) % 2 ? 'br' : 'bl';
+      const vx = p[1] === 'l' ? mg : p[1] === 'r' ? m.vw - mg - w : (m.vw - w) / 2;
+      const vy = p[0] === 't' ? m.vh - mg - size * 0.75 : mg;
+      if ($('box').checked) {
+        const [bx, by] = m.to(vx - 4, vy - size * 0.3);
+        page.drawRectangle({ x: bx, y: by, width: w + 8, height: size * 1.25, color: PDFLib.rgb(1, 1, 1), rotate: PDFLib.degrees(m.r) });
+      }
+      const [x, y] = m.to(vx, vy);
+      page.drawText(label, { x, y, size, font, color: PDFLib.rgb(0.1, 0.1, 0.12), rotate: PDFLib.degrees(m.r) });
+    }
+    const bytes = await doc.save();
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(file.name) + '-numbered.pdf');
+    setStatus(status, `Done! Numbered pages ${from} to ${to}.`, 'ok');
+  } catch (err) { setStatus(status, err.message, 'err'); }
+};
+</script>
+</body>
+</html>

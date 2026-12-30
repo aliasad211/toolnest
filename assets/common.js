@@ -10,6 +10,7 @@ const TOOLS = [
   { href: 'split-pdf.html', ic: 'scissors', name: 'Split / Remove PDF Pages', cat: 'pdf', desc: 'Extract pages, remove pages or split every page.' },
   { href: 'rotate-pdf.html', ic: 'rotate-cw', name: 'Rotate PDF', cat: 'pdf', desc: 'Fix pages that came out sideways.' },
   { href: 'pdf-watermark.html', ic: 'stamp', name: 'Add Watermark to PDF', cat: 'pdf', desc: 'Stamp text or a logo on every page, in English or Urdu.' },
+  { href: 'add-page-numbers-pdf.html', ic: 'list-ordered', name: 'Add Page Numbers to PDF', cat: 'pdf', desc: 'Number pages for assignments, theses and reports.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
