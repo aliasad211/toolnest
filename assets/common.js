@@ -14,6 +14,7 @@ const TOOLS = [
   { href: 'protect-pdf.html', ic: 'file-lock', name: 'Protect PDF with Password', cat: 'pdf', desc: 'Lock a PDF with strong AES-256 encryption.' },
   { href: 'pdf-to-text.html', ic: 'file-text', name: 'Extract Text from PDF', cat: 'pdf', desc: 'Copy all the text out of a PDF in one click.' },
   { href: 'image-compressor.html', ic: 'image-down', name: 'Compress Image to KB', cat: 'image', desc: 'Shrink a photo to 20KB, 50KB or 100KB for forms.' },
+  { href: 'image-resizer.html', ic: 'scaling', name: 'Image Resizer', cat: 'image', desc: 'Resize to exact pixels, cm or inches, with handy presets.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };

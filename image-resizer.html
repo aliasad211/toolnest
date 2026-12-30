@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Resizer: Pixels, CM or Inches, Free | Toolnest</title>
+<meta name="description" content="Resize photos to exact pixels, cm, mm or inches. Presets for passport photos, WhatsApp DP, Instagram, YouTube thumbnails and online forms. Batch resize, free and private.">
+<link rel="canonical" href="https://yourdomain.com/image-resizer.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Resizer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Resize photos to exact pixels, cm, mm or inches. Presets for passport photos, WhatsApp DP, Instagram, YouTube thumbnails and online forms. Batch resize, free and private."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I resize a photo to 35 × 45 mm for a Pakistani passport or form?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the \"Passport photo 35 × 45 mm\" preset. At 300 DPI this makes a 413 × 531 pixel photo. For a face centred correctly with a white background, use the Passport Photo Maker instead."}}, {"@type": "Question", "name": "What does DPI mean?", "acceptedAnswer": {"@type": "Answer", "text": "DPI is how many pixels fit in one inch when printed. 300 DPI is normal for photo printing. When you type a size in cm, mm or inches, Toolnest uses the DPI to work out the pixels, and saves the DPI in JPG files."}}, {"@type": "Question", "name": "My form also has a KB limit. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Resize here first, then use the Compress Image to KB tool to bring the file under the limit."}}, {"@type": "Question", "name": "Why is my photo cut at the edges?", "acceptedAnswer": {"@type": "Answer", "text": "The new size has a different shape from your photo, and \"Fill the size\" was chosen. Pick \"Fit inside\" to keep the whole photo with a border, or untick \"Keep the shape\" to stretch it."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Image Resizer</h1>
+    <p>Make a photo the exact width and height a form, website or social app asks for, in pixels, cm or inches.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop images here or click to choose</strong>
+      <small>JPG, PNG, WebP. Resize many at once. Nothing is uploaded.</small>
+      <input type="file" accept="image/*" multiple>
+    </div>
+    <div id="opts" hidden>
+      <p id="info" class="hint"></p>
+      <div class="row">
+        <div class="field"><label for="preset">Preset</label>
+          <select id="preset">
+            <option value="">Custom size</option>
+            <option value="pct:50">50% of original</option>
+            <option value="pct:25">25% of original</option>
+            <option value="mm:35x45">Passport photo 35 × 45 mm (Pakistan, UK, EU)</option>
+            <option value="in:2x2">Passport photo 2 × 2 inch (USA)</option>
+            <option value="px:500x500">WhatsApp / profile picture 500 × 500</option>
+            <option value="px:1080x1080">Instagram post 1080 × 1080</option>
+            <option value="px:1080x1350">Instagram portrait 1080 × 1350</option>
+            <option value="px:1080x1920">Story / Reel / Status 1080 × 1920</option>
+            <option value="px:1280x720">YouTube thumbnail 1280 × 720</option>
+            <option value="px:1200x630">Facebook / link preview 1200 × 630</option>
+            <option value="px:820x312">Facebook cover 820 × 312</option>
+            <option value="px:1584x396">LinkedIn banner 1584 × 396</option>
+            <option value="px:300x80">Signature 300 × 80 (forms)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="unit">Unit</label>
+          <select id="unit"><option value="px">Pixels</option><option value="pct">Percent</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">inch</option></select>
+        </div>
+        <div class="field"><label for="w">Width</label><input type="number" id="w" min="1" step="any"></div>
+        <div class="field"><label for="h">Height</label><input type="number" id="h" min="1" step="any"></div>
+        <div class="field" id="dpiWrap" hidden><label for="dpi">DPI (print quality)</label><input type="number" id="dpi" value="300" min="50" max="1200"></div>
+      </div>
+      <div class="row">
+        <label class="check" for="lock"><input type="checkbox" id="lock" checked> Keep the shape (no stretching)</label>
+      </div>
+      <div class="row" id="fitWrap" hidden>
+        <div class="field"><label for="fit">When the shape is different</label>
+          <select id="fit">
+            <option value="cover">Fill the size, cut the extra edges (best for photos)</option>
+            <option value="contain">Fit inside, add a border colour</option>
+            <option value="stretch">Stretch to the exact size</option>
+          </select>
+        </div>
+        <div class="field" id="padWrap" hidden><label for="pad">Border colour</label><input type="color" id="pad" value="#ffffff"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fmt">Save as</label>
+          <select id="fmt"><option value="same">Same as original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+        </div>
+        <div class="field"><label for="q">Quality: <span id="qv">92</span>%</label><input type="range" id="q" min="40" max="100" value="92"></div>
+      </div>
+      <div class="actions"><button class="btn" id="go">Resize</button><button class="btn secondary" id="clear">Clear</button></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="thumbs" id="out"></div>
+    <div class="actions" id="allWrap" hidden><button class="btn" id="all">Download all (ZIP)</button></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to resize an image</h2>
+    <ol>
+      <li>Drop one or more photos into the box.</li>
+      <li>Pick a preset, or type the width and height in pixels, percent, cm, mm or inches.</li>
+      <li>Click <b>Resize</b> and download the result.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I resize a photo to 35 × 45 mm for a Pakistani passport or form?</summary><p>Choose the "Passport photo 35 × 45 mm" preset. At 300 DPI this makes a 413 × 531 pixel photo. For a face centred correctly with a white background, use the Passport Photo Maker instead.</p></details>
+    <details><summary>What does DPI mean?</summary><p>DPI is how many pixels fit in one inch when printed. 300 DPI is normal for photo printing. When you type a size in cm, mm or inches, Toolnest uses the DPI to work out the pixels, and saves the DPI in JPG files.</p></details>
+    <details><summary>My form also has a KB limit. What do I do?</summary><p>Resize here first, then use the Compress Image to KB tool to bring the file under the limit.</p></details>
+    <details><summary>Why is my photo cut at the edges?</summary><p>The new size has a different shape from your photo, and "Fill the size" was chosen. Pick "Fit inside" to keep the whole photo with a border, or untick "Keep the shape" to stretch it.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let files = [], first = null, results = [];
+const PER_IN = { in: 1, cm: 2.54, mm: 25.4 };
+
+function toPx(v, unit, orig) {
+  if (unit === 'px') return v;
+  if (unit === 'pct') return orig * v / 100;
+  return v / PER_IN[unit] * (+$('dpi').value || 300);
+}
+function fromPx(px, unit, orig) {
+  if (unit === 'px') return Math.round(px);
+  if (unit === 'pct') return Math.round(px / orig * 1000) / 10;
+  return Math.round(px / (+$('dpi').value || 300) * PER_IN[unit] * 100) / 100;
+}
+function syncUI() {
+  const u = $('unit').value;
+  $('dpiWrap').hidden = !PER_IN[u];
+  $('fitWrap').hidden = $('lock').checked && !$('preset').value.match(/^(px|mm|in):/);
+  $('padWrap').hidden = $('fit').value !== 'contain';
+}
+setupDrop($('drop'), async fs => {
+  files = fs.filter(f => f.type.startsWith('image/'));
+  if (!files.length) return setStatus(status, 'Please choose image files.', 'err');
+  try {
+    first = await loadImage(files[0]);
+    $('info').textContent = `${files.length} image(s). First one: ${first.naturalWidth} × ${first.naturalHeight} px, ${fmtBytes(files[0].size)}.`;
+    if (!$('w').value) { $('w').value = first.naturalWidth; $('h').value = first.naturalHeight; }
+    $('opts').hidden = false; status.className = 'status';
+  } catch (err) { setStatus(status, err.message, 'err'); }
+});
+$('w').oninput = () => { if ($('lock').checked && first && !$('preset').value) { const u = $('unit').value; const px = toPx(+$('w').value, u, first.naturalWidth); $('h').value = fromPx(px * first.naturalHeight / first.naturalWidth, u, first.naturalHeight); } };
+$('h').oninput = () => { if ($('lock').checked && first && !$('preset').value) { const u = $('unit').value; const px = toPx(+$('h').value, u, first.naturalHeight); $('w').value = fromPx(px * first.naturalWidth / first.naturalHeight, u, first.naturalWidth); } };
+let prevUnit = 'px';
+$('unit').onchange = () => {
+  const u = $('unit').value;
+  if (first && $('w').value) {
+    const pw = toPx(+$('w').value, prevUnit, first.naturalWidth), ph = toPx(+$('h').value, prevUnit, first.naturalHeight);
+    $('w').value = fromPx(pw, u, first.naturalWidth); $('h').value = fromPx(ph, u, first.naturalHeight);
+  }
+  prevUnit = u; syncUI();
+};
+$('preset').onchange = () => {
+  const v = $('preset').value;
+  if (v) {
+    const [u, size] = v.split(':');
+    $('unit').value = u; prevUnit = u;
+    if (u === 'pct') { $('w').value = size; $('h').value = size; $('lock').checked = true; }
+    else { const [a, b] = size.split('x'); $('w').value = a; $('h').value = b; $('fit').value = 'cover'; }
+  }
+  syncUI();
+};
+$('lock').onchange = syncUI; $('fit').onchange = syncUI;
+$('q').oninput = () => { $('qv').textContent = $('q').value; };
+
+/* Works out the final canvas size and where the picture goes inside it. */
+function plan(iw, ih) {
+  const u = $('unit').value, preset = $('preset').value;
+  let W = toPx(+$('w').value || iw, u, iw), H = toPx(+$('h').value || ih, u, ih);
+  if (u === 'pct') { const p = (+$('w').value || 100) / 100; W = iw * p; H = $('lock').checked ? ih * p : ih * (+$('h').value || 100) / 100; }
+  else if ($('lock').checked && !preset.match(/^(px|mm|in):/)) {
+    // Files after the first one keep their own shape, using the typed width.
+    H = W * ih / iw;
+  }
+  W = Math.max(1, Math.round(W)); H = Math.max(1, Math.round(H));
+  const fixedShape = !$('lock').checked || preset.match(/^(px|mm|in):/);
+  const fit = fixedShape ? $('fit').value : 'stretch';
+  return { W, H, fit };
+}
+function render(img, p) {
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (p.fit === 'stretch') return hqResize(img, p.W, p.H);
+  const out = newCanvas(p.W, p.H), x = out.getContext('2d');
+  const s = p.fit === 'cover' ? Math.max(p.W / iw, p.H / ih) : Math.min(p.W / iw, p.H / ih);
+  const dw = Math.round(iw * s), dh = Math.round(ih * s);
+  if (p.fit === 'contain') { x.fillStyle = $('pad').value; x.fillRect(0, 0, p.W, p.H); }
+  x.drawImage(hqResize(img, dw, dh), Math.round((p.W - dw) / 2), Math.round((p.H - dh) / 2));
+  return out;
+}
+/* Writes the DPI into a JPG (JFIF header) so print shops see the right size. */
+async function withDpi(blob, dpi) {
+  const b = new Uint8Array(await blob.arrayBuffer());
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF && b[3] === 0xE0 && b[6] === 0x4A && b[7] === 0x46) {
+    b[13] = 1; b[14] = dpi >> 8; b[15] = dpi & 255; b[16] = dpi >> 8; b[17] = dpi & 255;
+  }
+  return new Blob([b], { type: blob.type });
+}
+$('go').onclick = async () => {
+  setStatus(status, 'Resizing…', 'info');
+  results = []; $('out').innerHTML = '';
+  const usesDpi = !!PER_IN[$('unit').value], dpi = Math.round(+$('dpi').value || 300);
+  for (const f of files) {
+    try {
+      const img = await loadImage(f), p = plan(img.naturalWidth, img.naturalHeight);
+      const c = render(img, p);
+      const type = $('fmt').value === 'same' ? typeOfFile(f) : $('fmt').value;
+      let blob = await exportCanvas(c, type, $('q').value / 100);
+      if (usesDpi && type === 'image/jpeg') blob = await withDpi(blob, dpi);
+      const name = `${baseName(f.name)}-${c.width}x${c.height}.${EXT[type]}`;
+      results.push({ name, blob });
+      const fig = document.createElement('figure');
+      fig.innerHTML = `<img alt="" src="${URL.createObjectURL(blob)}"><figcaption>${img.naturalWidth} × ${img.naturalHeight} → <b>${c.width} × ${c.height}</b><br>${fmtBytes(f.size)} → ${fmtBytes(blob.size)}</figcaption><button class="btn small" style="margin-top:6px">Download</button>`;
+      fig.querySelector('button').onclick = () => downloadBlob(blob, name);
+      $('out').appendChild(fig);
+    } catch (err) { setStatus(status, err.message, 'err'); }
+  }
+  $('allWrap').hidden = results.length < 2;
+  setStatus(status, `Done! ${results.length} image(s) resized.`, 'ok');
+};
+$('all').onclick = () => zipBlobs(results, 'resized-images.zip');
+$('clear').onclick = () => { files = []; first = null; results = []; $('out').innerHTML = ''; $('opts').hidden = true; $('allWrap').hidden = true; $('w').value = ''; $('h').value = ''; status.className = 'status'; };
+syncUI();
+</script>
+</body>
+</html>
