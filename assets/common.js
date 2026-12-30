@@ -13,6 +13,7 @@ const TOOLS = [
   { href: 'add-page-numbers-pdf.html', ic: 'list-ordered', name: 'Add Page Numbers to PDF', cat: 'pdf', desc: 'Number pages for assignments, theses and reports.' },
   { href: 'protect-pdf.html', ic: 'file-lock', name: 'Protect PDF with Password', cat: 'pdf', desc: 'Lock a PDF with strong AES-256 encryption.' },
   { href: 'pdf-to-text.html', ic: 'file-text', name: 'Extract Text from PDF', cat: 'pdf', desc: 'Copy all the text out of a PDF in one click.' },
+  { href: 'image-compressor.html', ic: 'image-down', name: 'Compress Image to KB', cat: 'image', desc: 'Shrink a photo to 20KB, 50KB or 100KB for forms.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };

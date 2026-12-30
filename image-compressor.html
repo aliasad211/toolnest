@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress Image to 20KB, 50KB, 100KB Online | Toolnest</title>
+<meta name="description" content="Reduce photo, signature or screenshot size to an exact KB limit for online forms (NTS, PPSC, FPSC, university admissions). Keeps text sharp. Free, fast, no upload.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/image-compressor.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Compress Image to KB</h1>
+    <p>Online forms often ask for a photo under 20 KB, 50 KB or 100 KB. Type the limit and get a file that fits, with text kept as sharp as possible.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="row" style="margin-top:0">
+      <div class="field">
+        <label for="kb">Maximum size (KB)</label>
+        <input type="number" id="kb" value="50" min="5">
+      </div>
+      <div class="field">
+        <label for="maxw">Maximum width in pixels (optional)</label>
+        <input type="number" id="maxw" placeholder="Keep original">
+      </div>
+      <div class="field">
+        <label for="fmt">Save as</label>
+        <select id="fmt">
+          <option value="image/jpeg">JPG (works on every form)</option>
+          <option value="image/webp">WebP (sharper at the same KB)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <label class="check" for="mode"><input type="checkbox" id="mode"> This picture has text (documents, screenshots, news cuttings). Detected automatically, and you will get a WebP suggestion.</label>
+    </div>
+    <div class="drop" id="drop" style="margin-top:16px">
+      <strong>Drop an image here or click to choose</strong>
+      <small>JPG, PNG, WebP. Tip: crop a big screenshot to the part you need first, so the text stays readable.</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div class="actions"><button class="btn" id="again" disabled>Compress again</button></div>
+    <div class="status" id="status"></div>
+    <div id="out"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to reduce image size in KB</h2>
+    <ol>
+      <li>Type the size limit given on the form, e.g. <b>20</b> for 20 KB.</li>
+      <li>Choose your photo, signature or document picture.</li>
+      <li>Download the result. It will be at or below your limit.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>The form also asks for exact pixels. What do I do?</summary><p>Type the width in "Maximum width". The height adjusts automatically to keep the shape.</p></details>
+    <details><summary>Why is my picture blurry at a small KB limit?</summary><p>A very small limit leaves little room for detail. Big phone or laptop screenshots are the hardest, because they hold millions of pixels. Crop the picture to the part you need first, use a slightly bigger limit if the form allows, or save as WebP.</p></details>
+    <details><summary>How does Toolnest keep text readable?</summary><p>It shrinks the picture in several smooth steps instead of one jump, and balances size against quality so letters do not break into blocks. For pictures with text, WebP keeps letters much sharper than JPG at the same KB, so use it when the form accepts WebP.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const status = $('status'), out = $('out'), again = $('again'), mode = $('mode'), fmt = $('fmt');
+let lastFile = null, lastImg = null;
+
+const webpOk = (() => { const c = document.createElement('canvas'); c.width = c.height = 1; return c.toDataURL('image/webp').startsWith('data:image/webp'); })();
+if (!webpOk) fmt.querySelector('[value="image/webp"]').disabled = true;
+
+function canvasOf(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+// Shrink in halving steps with high-quality smoothing: much sharper than one big jump.
+function scaleTo(img, w, h) {
+  let src = img, sw = img.naturalWidth, sh = img.naturalHeight;
+  while (sw / 2 >= w * 1.05) {
+    const c = canvasOf(Math.round(sw / 2), Math.round(sh / 2));
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+    src = c; sw = c.width; sh = c.height;
+  }
+  const c = canvasOf(w, h), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+  x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h);
+  return c;
+}
+
+// Text-like pictures have few colours, lots of flat background and sharp edges.
+function looksLikeText(img) {
+  const n = 160, c = canvasOf(n, Math.max(1, Math.round(n * img.naturalHeight / img.naturalWidth)));
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+  const s = x.getImageData(0, 0, c.width, c.height).data;
+  let flat = 0, edges = 0, total = 0; const colours = new Set();
+  for (let i = 4; i < s.length; i += 4) {
+    const d = Math.abs(s[i] - s[i - 4]) + Math.abs(s[i + 1] - s[i - 3]) + Math.abs(s[i + 2] - s[i - 2]);
+    if (d < 6) flat++; else if (d > 120) edges++;
+    colours.add((s[i] >> 4) << 8 | (s[i + 1] >> 4) << 4 | (s[i + 2] >> 4));
+    total++;
+  }
+  return flat / total > 0.55 && (edges / total > 0.02 || colours.size < 700);
+}
+
+const encode = (c, type, q) => new Promise((r) => c.toBlob(r, type, q));
+
+async function bestQuality(c, type, target, minQ) {
+  let lo = minQ, hi = 0.95, best = null, q = minQ;
+  const first = await encode(c, type, lo);
+  if (first.size > target) return null;
+  best = { blob: first, q: lo };
+  for (let i = 0; i < 6; i++) {
+    q = (lo + hi) / 2;
+    const b = await encode(c, type, q);
+    if (b.size <= target) { best = { blob: b, q }; lo = q; } else hi = q;
+  }
+  return best;
+}
+
+async function compress(img, target, maxW, type, text) {
+  const W = img.naturalWidth, H = img.naturalHeight;
+  let w = W, h = H;
+  if (maxW && w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+  // Measured on real screenshots: a little more width beats very high quality, so keep quality moderate.
+  const minQ = type === 'image/webp' ? 0.3 : (text ? 0.35 : 0.4);
+  // First guess the width from one trial encode, then step down until the size fits at a good quality.
+  const trial = await encode(scaleTo(img, w, h), type, minQ);
+  let f = Math.min(1, Math.sqrt(target / trial.size) * 0.97);
+  for (let round = 0; round < 25; round++) {
+    const cw = Math.max(16, Math.round(w * f)), ch = Math.max(16, Math.round(h * f));
+    const c = scaleTo(img, cw, ch);
+    const best = await bestQuality(c, type, target, minQ);
+    if (best) {
+      // Some room left? Try a slightly larger picture before settling.
+      if (f < 1 && best.q > 0.9) { f = Math.min(1, f * 1.08); const up = scaleTo(img, Math.round(w * f), Math.round(h * f)); const b2 = await bestQuality(up, type, target, minQ); if (b2) return { ...b2, w: up.width, h: up.height, W, H }; }
+      return { ...best, w: cw, h: ch, W, H };
+    }
+    f *= 0.9;
+  }
+  throw new Error('Could not reach that size. Try a larger KB limit.');
+}
+
+async function run() {
+  if (!lastImg) return;
+  const target = (+$('kb').value || 50) * 1024;
+  const maxW = +$('maxw').value || 0;
+  const type = fmt.value;
+  out.innerHTML = '';
+  again.disabled = true;
+  try {
+    setStatus(status, 'Compressing… big screenshots can take a few seconds.');
+    const r = await compress(lastImg, target, maxW, type, mode.checked);
+    const ext = type === 'image/webp' ? 'webp' : 'jpg';
+    const name = `${baseName(lastFile.name)}-${Math.round(r.blob.size / 1024)}kb.${ext}`;
+    const shrunk = r.w < r.W * 0.6;
+    const div = document.createElement('div');
+    div.className = 'result-card';
+    div.innerHTML = `<h4>${escapeHtml(name)}</h4>
+      <div class="tags"><span class="tag clean">${fmtBytes(lastFile.size)} → ${fmtBytes(r.blob.size)}</span><span class="tag">${r.W} × ${r.H} → ${r.w} × ${r.h} px</span><span class="tag">Quality ${Math.round(r.q * 100)}%</span>${mode.checked ? '<span class="tag">Text mode</span>' : ''}</div>
+      <img src="${URL.createObjectURL(r.blob)}" alt="Compressed preview" style="max-height:420px;border-radius:10px;margin:8px 0;border:1px solid #ece6da">
+      <div class="actions" style="margin-top:6px"><button class="btn small" data-a="dl">Download</button>${mode.checked && type === 'image/jpeg' && webpOk ? '<button class="btn small secondary" data-a="webp">Try WebP (sharper text)</button>' : ''}</div>`;
+    div.querySelector('[data-a=dl]').onclick = () => downloadBlob(r.blob, name);
+    const wb = div.querySelector('[data-a=webp]'); if (wb) wb.onclick = () => { fmt.value = 'image/webp'; run(); };
+    out.appendChild(div);
+    downloadBlob(r.blob, name);
+    setStatus(status, shrunk
+      ? `Done! To fit ${Math.round(target / 1024)} KB the picture was made smaller (${r.w} px wide). If text is hard to read, crop the picture to the part you need first, raise the KB limit${type === 'image/jpeg' && webpOk ? ' or save as WebP' : ''}.`
+      : 'Done!', shrunk ? 'warn' : 'ok');
+  } catch (err) { setStatus(status, err.message, 'err'); }
+  again.disabled = false;
+}
+
+setupDrop($('drop'), async (fs) => {
+  lastFile = fs[0];
+  try { lastImg = await loadImage(lastFile); } catch (e) { setStatus(status, e.message, 'err'); return; }
+  mode.checked = looksLikeText(lastImg);
+  run();
+});
+again.addEventListener('click', run);
+}
+</script>
+</body>
+</html>
