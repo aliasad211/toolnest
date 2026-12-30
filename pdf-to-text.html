@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extract Text from PDF Online Free (PDF to Text) | Toolnest</title>
+<meta name="description" content="Copy all text from a PDF, page by page, and save it as a TXT file. Works offline in your browser. Scanned PDFs can be read with the free OCR tool.">
+<link rel="canonical" href="https://yourdomain.com/pdf-to-text.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Extract Text from PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Copy all text from a PDF, page by page, and save it as a TXT file. Works offline in your browser. Scanned PDFs can be read with the free OCR tool."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the result empty for my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Your PDF is probably a scan: each page is a photo, so there is no text inside it to copy. Use the free Image to Text (OCR) tool, which can read scanned PDFs in Urdu and English."}}, {"@type": "Question", "name": "Urdu text comes out in the wrong order or as boxes. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Many Urdu PDFs made with InPage or old fonts store letters as shapes, not as real Urdu characters. The text cannot be copied correctly from such files. Use the OCR tool on them instead."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The text is read inside your browser, so the file never leaves your device."}}, {"@type": "Question", "name": "Can I extract text from a password-protected PDF?", "acceptedAnswer": {"@type": "Answer", "text": "If the PDF needs a password to open, you will be asked for it. PDFs that only block copying usually work without a password."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Extract Text from PDF</h1>
+    <p>Pull the text out of notes, books, reports or papers so you can copy, edit or search it.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. Nothing is uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <div class="row">
+        <div class="field">
+          <label for="ranges">Pages (leave empty for all)</label>
+          <input type="text" id="ranges" placeholder="All pages, or e.g. 1-3, 7">
+        </div>
+        <div class="field">
+          <label class="check" for="marks"><input type="checkbox" id="marks" checked> Show "Page 1, Page 2…" markers</label>
+          <label class="check" for="join"><input type="checkbox" id="join"> Join broken lines into paragraphs</label>
+        </div>
+      </div>
+      <div class="actions"><button class="btn" id="go">Extract text</button></div>
+    </div>
+    <div class="progress" id="bar" hidden><i></i></div>
+    <div class="status" id="status"></div>
+    <div id="result" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="row"><textarea id="out" spellcheck="false" aria-label="Extracted text"></textarea></div>
+      <div class="actions">
+        <button class="btn" id="copy">Copy text</button>
+        <button class="btn secondary" id="save">Download .txt</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to extract text from a PDF</h2>
+    <ol>
+      <li>Choose your PDF.</li>
+      <li>Type page numbers if you only want some pages.</li>
+      <li>Click <b>Extract text</b>, then copy it or download a .txt file.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Why is the result empty for my PDF?</summary><p>Your PDF is probably a scan: each page is a photo, so there is no text inside it to copy. Use the free Image to Text (OCR) tool, which can read scanned PDFs in Urdu and English.</p></details>
+    <details><summary>Urdu text comes out in the wrong order or as boxes. Why?</summary><p>Many Urdu PDFs made with InPage or old fonts store letters as shapes, not as real Urdu characters. The text cannot be copied correctly from such files. Use the OCR tool on them instead.</p></details>
+    <details><summary>Is my PDF uploaded?</summary><p>No. The text is read inside your browser, so the file never leaves your device.</p></details>
+    <details><summary>Can I extract text from a password-protected PDF?</summary><p>If the PDF needs a password to open, you will be asked for it. PDFs that only block copying usually work without a password.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, pdf;
+
+async function openPdf(data, password) {
+  const task = pdfjsLib.getDocument({ data, password });
+  return task.promise;
+}
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  $('result').hidden = true;
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+    try { pdf = await openPdf(data.slice()); }
+    catch (err) {
+      if (err.name !== 'PasswordException') throw err;
+      const pw = prompt('This PDF is locked. Type its password:');
+      if (pw === null) return;
+      pdf = await openPdf(data.slice(), pw);
+    }
+    $('opts').hidden = false;
+    setStatus(status, `${file.name}: ${pdf.numPages} page(s). Click Extract text.`, 'info');
+  } catch (err) { setStatus(status, 'Could not open this PDF: ' + err.message, 'err'); }
+});
+
+function pageText(content, join) {
+  // Build lines from text items; hasEOL marks the end of a line.
+  let s = '';
+  for (const it of content.items) {
+    if (!('str' in it)) continue;
+    s += it.str;
+    if (it.hasEOL) s += '\n';
+  }
+  s = s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (join) s = s.replace(/([^\n.!?:؛۔])\n(?=[^\n])/g, '$1 ');
+  return s;
+}
+
+$('go').onclick = async () => {
+  try {
+    const txt = $('ranges').value.trim();
+    const idx = txt ? parseRanges(txt, pdf.numPages) : [...Array(pdf.numPages).keys()];
+    const bar = $('bar'); bar.hidden = false;
+    const parts = [];
+    let chars = 0, empty = 0;
+    for (let k = 0; k < idx.length; k++) {
+      const page = await pdf.getPage(idx[k] + 1);
+      const t = pageText(await page.getTextContent(), $('join').checked);
+      if (!t) empty++;
+      chars += t.length;
+      parts.push(($('marks').checked ? `--- Page ${idx[k] + 1} ---\n` : '') + t);
+      bar.firstChild.style.width = ((k + 1) / idx.length * 100) + '%';
+    }
+    bar.hidden = true;
+    const all = parts.join('\n\n');
+    $('out').value = all;
+    if (/[\u0600-\u06FF]/.test(all)) $('out').classList.add('rtl'); else $('out').classList.remove('rtl');
+    const words = (all.match(/\S+/g) || []).length;
+    $('stats').innerHTML = `<div class="stat"><b>${idx.length}</b><span>pages read</span></div><div class="stat"><b>${words.toLocaleString()}</b><span>words</span></div><div class="stat"><b>${chars.toLocaleString()}</b><span>characters</span></div>`;
+    $('result').hidden = false;
+    if (empty === idx.length) setStatus(status, 'No text found. This looks like a scanned PDF. Try the Image to Text (OCR) tool, which can read scans.', 'warn');
+    else if (empty) setStatus(status, `Done! ${empty} page(s) had no text (probably scanned images).`, 'warn');
+    else setStatus(status, 'Done! Text extracted.', 'ok');
+  } catch (err) { $('bar').hidden = true; setStatus(status, err.message, 'err'); }
+};
+$('copy').onclick = e => copyText($('out').value, e.target);
+$('save').onclick = () => downloadBlob(new Blob([$('out').value], { type: 'text/plain;charset=utf-8' }), baseName(file.name) + '.txt');
+</script>
+</body>
+</html>
