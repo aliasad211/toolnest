@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebP to JPG / PNG Converter, and JPG to WebP | Toolnest</title>
+<meta name="description" content="Convert WebP images to JPG or PNG, or turn JPG and PNG into small WebP files for faster websites. Batch convert with ZIP download. Free and private.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/webp-converter.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "WebP Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert WebP images to JPG or PNG, or turn JPG and PNG into small WebP files for faster websites. Batch convert with ZIP download. Free and private."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't I open WebP images?", "acceptedAnswer": {"@type": "Answer", "text": "Some older apps, printers and upload forms do not accept WebP. Converting to JPG or PNG makes the picture open everywhere."}}, {"@type": "Question", "name": "Is WebP better than JPG for websites?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. WebP files are often 25 to 35% smaller than JPG at the same quality, so pages load faster. All modern browsers show WebP."}}, {"@type": "Question", "name": "Does WebP keep transparency?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WebP and PNG keep transparent areas. JPG fills them with the colour you choose."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>WebP Converter</h1>
+    <p>Open WebP images anywhere by turning them into JPG or PNG, or make your website faster with WebP.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop images here or click to choose</strong>
+      <small>WebP, JPG or PNG. Convert many at once. Nothing is uploaded.</small>
+      <input type="file" accept="image/*" multiple>
+    </div>
+    <div class="row">
+      <div class="field"><label for="to">Convert to</label>
+        <select id="to"><option value="auto">Auto: WebP → JPG, others → WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+      </div>
+      <div class="field" id="qWrap"><label for="q">Quality: <span id="qv">92</span>%</label><input type="range" id="q" min="40" max="100" value="92"></div>
+      <div class="field" id="bgWrap"><label for="bg">Fill transparent areas with</label><input type="color" id="bg" value="#ffffff"></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="thumbs" id="out"></div>
+    <div class="actions" id="allWrap" hidden><button class="btn" id="all">Download all (ZIP)</button><button class="btn secondary" id="clear">Clear</button></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to convert WebP to JPG (or JPG to WebP)</h2>
+    <ol>
+      <li>Drop your images into the box.</li>
+      <li>Keep <b>Auto</b> to turn WebP into JPG and other images into WebP, or pick a format.</li>
+      <li>Download each file, or click <b>Download all (ZIP)</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Why can't I open WebP images?</summary><p>Some older apps, printers and upload forms do not accept WebP. Converting to JPG or PNG makes the picture open everywhere.</p></details>
+    <details><summary>Is WebP better than JPG for websites?</summary><p>Usually yes. WebP files are often 25 to 35% smaller than JPG at the same quality, so pages load faster. All modern browsers show WebP.</p></details>
+    <details><summary>Does WebP keep transparency?</summary><p>Yes. WebP and PNG keep transparent areas. JPG fills them with the colour you choose.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let files = [], results = [];
+const MODE = 'auto';
+
+function target(f) {
+  const v = $('to').value;
+  if (v !== 'auto') return v;
+  return typeOfFile(f) === 'image/webp' ? 'image/jpeg' : (webpSupported ? 'image/webp' : 'image/jpeg');
+}
+function sync() {
+  const v = $('to').value, lossy = v !== 'image/png';
+  $('qWrap').hidden = !lossy && v !== 'auto';
+  $('bgWrap').hidden = v === 'image/png' || v === 'image/webp';
+}
+if (!webpSupported) [...$('to').options].forEach(o => { if (o.value === 'image/webp') { o.disabled = true; o.textContent += ' (not supported in this browser)'; } });
+
+async function convertAll() {
+  if (!files.length) return;
+  setStatus(status, 'Converting…', 'info');
+  results = []; $('out').innerHTML = '';
+  let failed = 0;
+  for (const f of files) {
+    try {
+      const img = await loadImage(f), c = toCanvas(img), type = target(f);
+      const blob = await exportCanvas(c, type, $('q').value / 100, $('bg').value);
+      const name = baseName(f.name) + '.' + EXT[type];
+      results.push({ name, blob });
+      const fig = document.createElement('figure');
+      fig.innerHTML = `<img alt="" src="${URL.createObjectURL(blob)}"><figcaption>${escapeHtml(name)}<br>${fmtBytes(f.size)} → ${fmtBytes(blob.size)}<br>${c.width} × ${c.height}</figcaption><button class="btn small" style="margin-top:6px">Download</button>`;
+      fig.querySelector('button').onclick = () => downloadBlob(blob, name);
+      $('out').appendChild(fig);
+      URL.revokeObjectURL(img.src);
+    } catch (err) { failed++; }
+  }
+  $('allWrap').hidden = !results.length;
+  if (failed) setStatus(status, `${results.length} converted, ${failed} could not be read. HEIC iPhone photos only open in Safari; change the iPhone camera to "Most Compatible" or convert them on the phone first.`, 'warn');
+  else setStatus(status, `Done! ${results.length} image(s) converted. Download them one by one or all together.`, 'ok');
+}
+setupDrop($('drop'), fs => { files = fs.filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(f.name)); convertAll(); });
+$('to').onchange = () => { sync(); convertAll(); };
+$('q').oninput = () => { $('qv').textContent = $('q').value; };
+$('q').onchange = convertAll;
+$('bg').onchange = convertAll;
+$('all').onclick = () => results.length === 1 ? downloadBlob(results[0].blob, results[0].name) : zipBlobs(results, 'converted-images.zip');
+$('clear').onclick = () => { files = []; results = []; $('out').innerHTML = ''; $('allWrap').hidden = true; status.className = 'status'; };
+sync();
+</script>
+</body>
+</html>
