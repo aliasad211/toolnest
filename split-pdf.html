@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split PDF &amp; Remove Pages Online Free | Toolnest</title>
+<meta name="description" content="Extract pages from a PDF, delete unwanted pages, or split every page into a separate PDF. Free, private, no upload.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/split-pdf.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Split PDF / Remove Pages</h1>
+    <p>Keep only the pages you need, delete pages, or save every page as its own PDF.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="row">
+        <div class="field">
+          <label for="mode">What do you want to do?</label>
+          <select id="mode">
+            <option value="extract">Extract these pages into one PDF</option>
+            <option value="remove">Remove these pages</option>
+            <option value="each">Split every page into a separate PDF (ZIP)</option>
+          </select>
+        </div>
+        <div class="field" id="rangeField">
+          <label for="ranges">Pages (e.g. 1-3, 5, 8-10)</label>
+          <input type="text" id="ranges" placeholder="1-3, 5">
+        </div>
+      </div>
+      <div class="actions"><button class="btn" id="go">Split PDF</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to split a PDF</h2>
+    <ol>
+      <li>Choose your PDF file.</li>
+      <li>Pick <b>Extract</b> to keep pages, <b>Remove</b> to delete pages, or <b>Split every page</b>.</li>
+      <li>Type the page numbers, e.g. <code>1-3, 7</code>, and click <b>Split PDF</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does splitting reduce quality?</summary><p>No. Pages are copied exactly as they are, so text and images stay the same.</p></details>
+    <details><summary>What does "8-" mean?</summary><p>It means page 8 to the last page.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+let file, src;
+const status = document.getElementById('status');
+const mode = document.getElementById('mode');
+mode.onchange = () => document.getElementById('rangeField').hidden = mode.value === 'each';
+
+setupDrop(document.getElementById('drop'), async fs => {
+  file = fs[0];
+  try {
+    src = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    document.getElementById('info').textContent = `${file.name} — ${src.getPageCount()} pages`;
+    document.getElementById('opts').hidden = false;
+    status.className = 'status';
+  } catch (err) { setStatus(status, 'Could not open this PDF: ' + err.message, 'err'); }
+});
+
+async function pagesToPdf(indexes) {
+  const out = await PDFLib.PDFDocument.create();
+  (await out.copyPages(src, indexes)).forEach(p => out.addPage(p));
+  return out.save();
+}
+
+document.getElementById('go').onclick = async () => {
+  const total = src.getPageCount();
+  const name = baseName(file.name);
+  try {
+    if (mode.value === 'each') {
+      setStatus(status, 'Splitting…');
+      const zip = new JSZip();
+      for (let i = 0; i < total; i++) zip.file(`${name}-page-${i + 1}.pdf`, await pagesToPdf([i]));
+      downloadBlob(await zip.generateAsync({ type: 'blob' }), `${name}-pages.zip`);
+      setStatus(status, `Done! ${total} PDFs saved in a ZIP file.`, 'ok');
+      return;
+    }
+    const picked = parseRanges(document.getElementById('ranges').value, total);
+    if (!picked.length) throw new Error('Please type the page numbers.');
+    const keep = mode.value === 'extract' ? picked : [...Array(total).keys()].filter(i => !picked.includes(i));
+    if (!keep.length) throw new Error('That would remove every page.');
+    const bytes = await pagesToPdf(keep);
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), `${name}-${mode.value === 'extract' ? 'extracted' : 'edited'}.pdf`);
+    setStatus(status, `Done! New PDF has ${keep.length} pages.`, 'ok');
+  } catch (err) { setStatus(status, err.message, 'err'); }
+};
+</script>
+</body>
+</html>

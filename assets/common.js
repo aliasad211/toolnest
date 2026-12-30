@@ -7,6 +7,7 @@ const TOOLS = [
   { href: 'merge-pdf.html', ic: 'file-stack', name: 'Merge PDF', cat: 'pdf', desc: 'Bring several PDF files together in one file.' },
   { href: 'compress-pdf.html', ic: 'file-down', name: 'Compress PDF', cat: 'pdf', desc: 'Make a PDF small enough for any upload form.' },
   { href: 'pdf-to-image.html', ic: 'images', name: 'PDF to JPG / PNG', cat: 'pdf', desc: 'Save every PDF page as a sharp image.' },
+  { href: 'split-pdf.html', ic: 'scissors', name: 'Split / Remove PDF Pages', cat: 'pdf', desc: 'Extract pages, remove pages or split every page.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
