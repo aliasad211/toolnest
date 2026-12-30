@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotate PDF Pages Online Free | Toolnest</title>
+<meta name="description" content="Rotate all pages or selected pages of a PDF by 90, 180 or 270 degrees and save permanently. Free and private.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/rotate-pdf.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Rotate PDF</h1>
+    <p>Fix sideways or upside-down scanned pages and save the PDF permanently rotated.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="row">
+        <div class="field">
+          <label for="angle">Rotate by</label>
+          <select id="angle">
+            <option value="90">90° clockwise</option>
+            <option value="180">180°</option>
+            <option value="270">90° anti-clockwise</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ranges">Pages (leave empty for all)</label>
+          <input type="text" id="ranges" placeholder="All pages">
+        </div>
+      </div>
+      <div class="actions"><button class="btn" id="go">Rotate &amp; Download</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to rotate a PDF</h2>
+    <ol>
+      <li>Choose your PDF.</li>
+      <li>Select the angle. Type page numbers if only some pages are wrong.</li>
+      <li>Click <b>Rotate &amp; Download</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is the rotation permanent?</summary><p>Yes. The new PDF opens rotated in every PDF reader.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+let file, doc;
+const status = document.getElementById('status');
+setupDrop(document.getElementById('drop'), async fs => {
+  file = fs[0];
+  try {
+    doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    document.getElementById('info').textContent = `${file.name} — ${doc.getPageCount()} pages`;
+    document.getElementById('opts').hidden = false;
+    status.className = 'status';
+  } catch (err) { setStatus(status, 'Could not open this PDF: ' + err.message, 'err'); }
+});
+document.getElementById('go').onclick = async () => {
+  try {
+    // Reload so that pressing the button twice does not rotate twice.
+    const d = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    const total = d.getPageCount();
+    const txt = document.getElementById('ranges').value.trim();
+    const idx = txt ? parseRanges(txt, total) : [...Array(total).keys()];
+    const add = +document.getElementById('angle').value;
+    idx.forEach(i => {
+      const p = d.getPage(i);
+      p.setRotation(PDFLib.degrees((p.getRotation().angle + add) % 360));
+    });
+    const bytes = await d.save();
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(file.name) + '-rotated.pdf');
+    setStatus(status, `Done! ${idx.length} page(s) rotated.`, 'ok');
+  } catch (err) { setStatus(status, err.message, 'err'); }
+};
+</script>
+</body>
+</html>
