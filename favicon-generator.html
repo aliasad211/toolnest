@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon Generator: ICO from Image or Text | Toolnest</title>
+<meta name="description" content="Make a favicon.ico and all app icons (16, 32, 48, 180, 192, 512) from a logo, letters or an emoji. Download a ZIP with the HTML code and web manifest. Free.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/favicon-generator.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Favicon Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Make a favicon.ico and all app icons (16, 32, 48, 180, 192, 512) from a logo, letters or an emoji. Download a ZIP with the HTML code and web manifest. Free."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What files are in the favicon package?", "acceptedAnswer": {"@type": "Answer", "text": "favicon.ico (16, 32 and 48 px inside), favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png (180 px for iPhone), android-chrome-192x192.png and android-chrome-512x512.png for Android and PWAs, and site.webmanifest."}}, {"@type": "Question", "name": "How do I add a favicon to WordPress or Blogger?", "acceptedAnswer": {"@type": "Answer", "text": "In WordPress go to Appearance → Customize → Site Identity → Site Icon and upload android-chrome-512x512.png. In Blogger go to Layout → Favicon and upload favicon-32x32.png or favicon.ico."}}, {"@type": "Question", "name": "My new favicon does not show. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers keep old favicons for a while. Open your site in a private window or clear the browser cache to see the new one."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Favicon Generator</h1>
+    <p>Make the small icon that shows in browser tabs, bookmarks and phone home screens, from your logo, letters or an emoji.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="seg" id="src" style="margin-bottom:14px"><button type="button" class="on" data-v="text">Letters</button><button type="button" data-v="emoji">Emoji</button><button type="button" data-v="image">Image / logo</button></div>
+    <div class="row" id="textOpts" style="margin-top:0">
+      <div class="field"><label for="txt">Letters (1–3)</label><input type="text" id="txt" value="TK" maxlength="3"></div>
+      <div class="field"><label for="fg">Letter colour</label><input type="color" id="fg" value="#ffffff"></div>
+      <div class="field"><label for="font">Font</label>
+        <select id="font"><option value="800 {s}px 'Inter Tight', Inter, Arial, sans-serif">Bold sans</option><option value="700 {s}px Georgia, serif">Serif</option><option value="700 {s}px ui-monospace, Menlo, monospace">Mono</option><option value="700 {s}px 'Noto Nastaliq Urdu', serif">Urdu</option></select>
+      </div>
+    </div>
+    <div class="row" id="emojiOpts" hidden style="margin-top:0">
+      <div class="field"><label for="emo">Emoji</label><input type="text" id="emo" value="🚀" maxlength="4"></div>
+    </div>
+    <div id="imgOpts" hidden>
+      <div class="drop" id="drop">
+        <strong>Drop your logo here or click to choose</strong>
+        <small>A square PNG or SVG with a transparent background works best.</small>
+        <input type="file" accept="image/*,.svg">
+      </div>
+      <div class="row"><div class="field"><label for="padding">Space around the logo: <span id="pv">8</span>%</label><input type="range" id="padding" min="0" max="30" value="8"></div></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="bg">Background</label><input type="color" id="bg" value="#14523f"></div>
+      <div class="field"><label for="shape">Shape</label>
+        <select id="shape"><option value="round">Rounded square</option><option value="square">Square</option><option value="circle">Circle</option><option value="none">No background (transparent)</option></select>
+      </div>
+    </div>
+    <div class="row" id="previews" style="align-items:center;gap:22px"></div>
+    <div class="actions"><button class="btn" id="go">Download favicon package (ZIP)</button><button class="btn secondary" id="ico">Download favicon.ico only</button></div>
+    <div class="field" style="margin-top:18px"><label for="html">Paste this inside &lt;head&gt; of your website</label><textarea id="html" class="code-out" readonly style="min-height:130px"></textarea></div>
+    <div class="actions"><button class="btn small secondary" id="copy">Copy code</button></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to make a favicon</h2>
+    <ol>
+      <li>Choose letters, an emoji, or upload your logo.</li>
+      <li>Pick the background colour and shape. The previews update as you go.</li>
+      <li>Download the ZIP, upload its files to the main folder of your website, and paste the HTML code into the &lt;head&gt;.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What files are in the favicon package?</summary><p>favicon.ico (16, 32 and 48 px inside), favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png (180 px for iPhone), android-chrome-192x192.png and android-chrome-512x512.png for Android and PWAs, and site.webmanifest.</p></details>
+    <details><summary>How do I add a favicon to WordPress or Blogger?</summary><p>In WordPress go to Appearance → Customize → Site Identity → Site Icon and upload android-chrome-512x512.png. In Blogger go to Layout → Favicon and upload favicon-32x32.png or favicon.ico.</p></details>
+    <details><summary>My new favicon does not show. Why?</summary><p>Browsers keep old favicons for a while. Open your site in a private window or clear the browser cache to see the new one.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let mode = 'text', logo = null;
+const SIZES = [16, 32, 48, 180, 192, 512];
+
+$('src').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; mode = b.dataset.v;
+  [...$('src').children].forEach(x => x.classList.toggle('on', x === b));
+  $('textOpts').hidden = mode !== 'text'; $('emojiOpts').hidden = mode !== 'emoji'; $('imgOpts').hidden = mode !== 'image';
+  draw();
+};
+setupDrop($('drop'), async fs => { try { logo = await loadImage(fs[0]); draw(); status.className = 'status'; } catch (err) { setStatus(status, err.message, 'err'); } });
+for (const id of ['txt', 'fg', 'font', 'emo', 'padding', 'bg', 'shape']) $(id).addEventListener('input', () => { $('pv').textContent = $('padding').value; draw(); });
+
+function shapePath(x, n, shape) {
+  x.beginPath();
+  if (shape === 'circle') x.arc(n / 2, n / 2, n / 2, 0, Math.PI * 2);
+  else if (shape === 'round') x.roundRect(0, 0, n, n, n * 0.22);
+  else x.rect(0, 0, n, n);
+}
+/* Draws the icon at size n. solid=true forces a background (Apple icons cannot be transparent). */
+function icon(n, solid) {
+  const c = newCanvas(n, n), x = c.getContext('2d');
+  let shape = $('shape').value;
+  if (solid && shape === 'none') shape = 'square';
+  if (solid && shape !== 'none') shape = 'square';
+  if (shape !== 'none') { x.fillStyle = $('bg').value; shapePath(x, n, shape); x.fill(); }
+  if (mode === 'image') {
+    if (!logo) return c;
+    const pad = n * $('padding').value / 100, box = n - pad * 2;
+    const s = Math.min(box / logo.naturalWidth, box / logo.naturalHeight);
+    const w = logo.naturalWidth * s, h = logo.naturalHeight * s;
+    x.save(); shapePath(x, n, shape === 'none' ? 'square' : shape); x.clip();
+    x.drawImage(hqResize(logo, w, h), (n - w) / 2, (n - h) / 2); x.restore();
+  } else {
+    const text = mode === 'emoji' ? $('emo').value : $('txt').value;
+    if (!text) return c;
+    const base = mode === 'emoji' ? `{s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif` : $('font').value;
+    x.font = base.replace('{s}', 100);
+    const m = x.measureText(text);
+    const fit = n * (mode === 'emoji' ? 0.78 : text.length > 2 ? 0.62 : 0.7);
+    const fs = 100 * Math.min(fit / m.width, fit / ((m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || 100));
+    x.font = base.replace('{s}', fs.toFixed(2));
+    x.fillStyle = $('fg').value; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    const mm = x.measureText(text);
+    x.fillText(text, n / 2, n / 2 + (mm.actualBoundingBoxAscent - mm.actualBoundingBoxDescent) / 2);
+  }
+  return c;
+}
+/* Big icon drawn once, then scaled down: small sizes stay crisp. */
+function sized(n, solid) { return n >= 180 ? icon(n, solid) : hqResize(icon(256, solid), n, n); }
+
+function draw() {
+  $('previews').innerHTML = '';
+  for (const n of [16, 32, 48, 180]) {
+    const c = sized(n, n === 180); c.style.cssText = `width:${Math.min(n, 90)}px;height:${Math.min(n, 90)}px;${n < 48 ? 'image-rendering:auto' : ''}`;
+    const f = document.createElement('figure'); f.style.cssText = 'margin:0;text-align:center;font-size:13px;color:var(--muted)';
+    f.appendChild(c); f.insertAdjacentHTML('beforeend', `<figcaption>${n} × ${n}</figcaption>`);
+    $('previews').appendChild(f);
+  }
+  const tab = document.createElement('div');
+  tab.style.cssText = 'display:flex;align-items:center;gap:8px;background:#eef0f2;border-radius:10px 10px 0 0;padding:8px 14px;font-size:13px;min-width:180px';
+  const t16 = sized(32); t16.style.cssText = 'width:16px;height:16px';
+  tab.appendChild(t16); tab.insertAdjacentHTML('beforeend', '<span>Your Website</span>');
+  $('previews').appendChild(tab);
+}
+async function png(c) { return new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/png'))).arrayBuffer()); }
+/* ICO file with PNG images inside (supported by every modern browser and Windows Vista+). */
+async function makeIco(sizes) {
+  const imgs = await Promise.all(sizes.map(n => png(sized(n))));
+  const head = new DataView(new ArrayBuffer(6 + 16 * sizes.length));
+  head.setUint16(2, 1, true); head.setUint16(4, sizes.length, true);
+  let off = head.byteLength;
+  sizes.forEach((n, i) => {
+    const o = 6 + i * 16;
+    head.setUint8(o, n >= 256 ? 0 : n); head.setUint8(o + 1, n >= 256 ? 0 : n);
+    head.setUint16(o + 4, 1, true); head.setUint16(o + 6, 32, true);
+    head.setUint32(o + 8, imgs[i].length, true); head.setUint32(o + 12, off, true);
+    off += imgs[i].length;
+  });
+  return new Blob([head.buffer, ...imgs], { type: 'image/x-icon' });
+}
+const HTML = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">`;
+$('html').value = HTML;
+$('copy').onclick = e => copyText(HTML, e.target);
+$('ico').onclick = async () => downloadBlob(await makeIco([16, 32, 48]), 'favicon.ico');
+$('go').onclick = async () => {
+  if (mode === 'image' && !logo) return setStatus(status, 'Choose your logo first.', 'warn');
+  const zip = new JSZip();
+  zip.file('favicon.ico', await makeIco([16, 32, 48]));
+  zip.file('favicon-16x16.png', await png(sized(16)));
+  zip.file('favicon-32x32.png', await png(sized(32)));
+  zip.file('apple-touch-icon.png', await png(sized(180, true)));
+  zip.file('android-chrome-192x192.png', await png(sized(192)));
+  zip.file('android-chrome-512x512.png', await png(sized(512)));
+  zip.file('site.webmanifest', JSON.stringify({ name: 'My Website', short_name: 'Website', icons: [{ src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' }, { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' }], theme_color: $('bg').value, background_color: '#ffffff', display: 'standalone' }, null, 2));
+  zip.file('how-to-use.html', `<!-- Upload all files to the main folder of your website, then paste this inside <head>: -->\n${HTML}\n`);
+  downloadBlob(await zip.generateAsync({ type: 'blob' }), 'favicon-package.zip');
+  setStatus(status, 'Done! Unzip the package and upload the files to your website.', 'ok');
+};
+document.fonts.ready.then(draw);
+draw();
+</script>
+</body>
+</html>
