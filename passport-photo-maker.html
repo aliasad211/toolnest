@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Photo Maker: Pakistan 35×45, US 2×2 | Toolnest</title>
+<meta name="description" content="Make a passport or visa photo at home: Pakistani 35×45 mm, US 2×2 inch, UK, Schengen, Saudi, UAE, Canada and more. Automatic face centring, white background and a 4×6 print sheet. Free.">
+<link rel="canonical" href="https://yourdomain.com/passport-photo-maker.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Passport Photo Maker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Make a passport or visa photo at home: Pakistani 35×45 mm, US 2×2 inch, UK, Schengen, Saudi, UAE, Canada and more. Automatic face centring, white background and a 4×6 print sheet. Free."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Pakistani passport photo size?", "acceptedAnswer": {"@type": "Answer", "text": "For Pakistani passport, visa and most government forms the photo is 35 × 45 mm (3.5 × 4.5 cm) with a white background. At 300 DPI that is 413 × 531 pixels. Check the latest rules of the office or embassy you apply to."}}, {"@type": "Question", "name": "How do I print passport photos cheaply?", "acceptedAnswer": {"@type": "Answer", "text": "Download the print sheet. It holds several photos on one 4 × 6 inch photo. Any photo shop can print it for a few rupees, then cut along the lines."}}, {"@type": "Question", "name": "The form says the photo must be under 50 KB or 100 KB. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Type the limit in \"Maximum file size in KB\" before you download. Toolnest keeps the right pixel size and lowers the file size to fit."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Face finding and background removal run inside your browser. The first time, a small AI model (about 25 MB) downloads once."}}, {"@type": "Question", "name": "Will my photo be accepted?", "acceptedAnswer": {"@type": "Answer", "text": "Toolnest gets the size and background right, but the photo itself must follow the rules too: neutral face, eyes open, no shadows, no filters. Officials make the final decision."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Passport Photo Maker</h1>
+    <p>Take a photo against any wall. Toolnest centres your face, makes the background white and cuts the exact size, ready to upload or print.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="row" style="margin-top:0">
+      <div class="field" style="flex:2"><label for="preset">Photo size</label>
+        <select id="preset">
+          <option value="35x45|0.74|0.09">Pakistan passport, visa, CNIC forms: 35 × 45 mm</option>
+          <option value="51x51|0.6|0.12">USA passport and visa: 2 × 2 inch (51 × 51 mm)</option>
+          <option value="35x45|0.74|0.09">UK passport: 35 × 45 mm</option>
+          <option value="35x45|0.74|0.09">Schengen / Europe visa: 35 × 45 mm</option>
+          <option value="35x45|0.74|0.09">India passport: 35 × 45 mm</option>
+          <option value="40x60|0.58|0.12">Saudi Arabia visa: 40 × 60 mm</option>
+          <option value="43x55|0.66|0.1">UAE visa: 43 × 55 mm</option>
+          <option value="50x70|0.5|0.12">Canada passport: 50 × 70 mm</option>
+          <option value="33x48|0.66|0.1">China visa: 33 × 48 mm</option>
+          <option value="custom">Custom size…</option>
+        </select>
+      </div>
+      <div class="field" id="customWrap" hidden><label for="cw">Width × height (mm)</label>
+        <div style="display:flex;gap:6px"><input type="number" id="cw" value="35" min="10"><input type="number" id="ch" value="45" min="10"></div>
+      </div>
+    </div>
+    <div class="drop" id="drop" style="margin-top:16px">
+      <strong>Drop your photo here or click to choose</strong>
+      <small>Face the camera, eyes open, even light. Your photo stays on your device.</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div class="progress" id="bar" hidden><i></i></div>
+    <div class="status" id="status"></div>
+    <div id="work" hidden>
+      <div class="row" style="align-items:flex-start;gap:22px">
+        <div style="flex:1;min-width:220px;text-align:center">
+          <canvas id="prev" style="max-width:100%;width:300px;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.18)"></canvas>
+          <label class="check" for="guides" style="justify-content:center;margin-top:8px"><input type="checkbox" id="guides" checked> Show guide lines</label>
+        </div>
+        <div style="flex:1.3;min-width:240px">
+          <div class="field"><label>Background</label>
+            <div class="seg" id="bgs">
+              <button type="button" class="on" data-v="#ffffff">White</button>
+              <button type="button" data-v="#eeeeee">Light grey</button>
+              <button type="button" data-v="#dce9f7">Light blue</button>
+              <button type="button" data-v="keep">Keep original</button>
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px"><label for="zoom">Head size</label><input type="range" id="zoom" min="70" max="140" value="100"></div>
+          <div class="field" style="margin-top:10px"><label for="up">Move up / down</label><input type="range" id="up" min="-25" max="25" value="0"></div>
+          <div class="field" style="margin-top:10px"><label for="side">Move left / right</label><input type="range" id="side" min="-25" max="25" value="0"></div>
+          <div class="field" style="margin-top:10px"><label for="rot">Straighten: <span id="rv">0</span>°</label><input type="range" id="rot" min="-15" max="15" step="0.5" value="0"></div>
+          <div class="field" style="margin-top:10px"><label for="bright">Brightness: <span id="bv">0</span></label><input type="range" id="bright" min="-30" max="30" value="0"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="kb">Maximum file size in KB (optional, for online forms)</label><input type="number" id="kb" min="10" placeholder="No limit"></div>
+        <div class="field"><label for="sheet">Print sheet</label>
+          <select id="sheet"><option value="4x6">4 × 6 inch photo paper</option><option value="a4">A4 paper</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="dlOne">Download photo (JPG)</button>
+        <button class="btn secondary" id="dlSheet">Download print sheet</button>
+        <button class="btn secondary" id="other">Another photo</button>
+      </div>
+      <p class="hint" id="info"></p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to make a passport photo at home</h2>
+    <ol>
+      <li>Stand in front of a plain wall with even light. Look straight at the camera, mouth closed, no glasses glare.</li>
+      <li>Choose the photo size for your country, then your photo. Toolnest finds your face, centres it and makes the background white.</li>
+      <li>Adjust head size or position if needed, then download the single photo for online forms, or the print sheet for a photo shop.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is the Pakistani passport photo size?</summary><p>For Pakistani passport, visa and most government forms the photo is 35 × 45 mm (3.5 × 4.5 cm) with a white background. At 300 DPI that is 413 × 531 pixels. Check the latest rules of the office or embassy you apply to.</p></details>
+    <details><summary>How do I print passport photos cheaply?</summary><p>Download the print sheet. It holds several photos on one 4 × 6 inch photo. Any photo shop can print it for a few rupees, then cut along the lines.</p></details>
+    <details><summary>The form says the photo must be under 50 KB or 100 KB. What do I do?</summary><p>Type the limit in "Maximum file size in KB" before you download. Toolnest keeps the right pixel size and lowers the file size to fit.</p></details>
+    <details><summary>Is my photo uploaded?</summary><p>No. Face finding and background removal run inside your browser. The first time, a small AI model (about 25 MB) downloads once.</p></details>
+    <details><summary>Will my photo be accepted?</summary><p>Toolnest gets the size and background right, but the photo itself must follow the rules too: neutral face, eyes open, no shadows, no filters. Officials make the final decision.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script type="module">
+import { FilesetResolver, FaceDetector } from './assets/vendor/mediapipe/vision_bundle.mjs';
+import { subjectMask, cutout } from './assets/bgremove.js';
+const $ = id => document.getElementById(id);
+const status = $('status'), bar = $('bar');
+let file, work, cut = null, face = null, bg = '#ffffff', detector;
+const DPI = 300, MM = DPI / 25.4;
+
+function spec() {
+  const v = $('preset').value;
+  if (v === 'custom') { const w = +$('cw').value || 35, h = +$('ch').value || 45; return { w, h, head: 0.72 * Math.min(1, (h / w) / (45 / 35)), top: 0.1 }; }
+  const [size, head, top] = v.split('|'), [w, h] = size.split('x').map(Number);
+  return { w, h, head: +head, top: +top };
+}
+async function getDetector() {
+  if (detector) return detector;
+  const vision = await FilesetResolver.forVisionTasks(new URL('assets/vendor/mediapipe/wasm', location.href).href);
+  detector = await FaceDetector.createFromOptions(vision, { baseOptions: { modelAssetPath: new URL('assets/vendor/mediapipe/blaze_face_short_range.tflite', location.href).href, delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: 0.4 });
+  return detector;
+}
+async function findFace(c) {
+  const det = await getDetector();
+  const all = det.detect(c).detections;
+  if (!all.length) return null;
+  const d = all.sort((a, b) => b.boundingBox.width * b.boundingBox.height - a.boundingBox.width * a.boundingBox.height)[0];
+  const b = d.boundingBox, kp = d.keypoints || [];
+  let tilt = 0, eyeY = b.originY + b.height * 0.3;
+  if (kp.length >= 2) {
+    const [r, l] = kp;
+    eyeY = (r.y + l.y) / 2 * c.height;
+    tilt = Math.atan2((l.y - r.y) * c.height, (l.x - r.x) * c.width) * 180 / Math.PI;
+    if (Math.abs(tilt) > 15) tilt = 0;
+  }
+  // Measured on test photos: the chin is about 0.62 box-heights below the eyes, the top of the head about 0.83 above.
+  return { cx: b.originX + b.width / 2, eyeY, chin: eyeY + b.height * 0.62, head: b.height * 1.45, bw: b.width, bh: b.height, tilt, n: all.length };
+}
+
+function layout(outW, outH) {
+  const s = spec(), z = $('zoom').value / 100;
+  const f = face || { cx: work.width / 2, chin: work.height * 0.62, head: work.height * 0.42, tilt: 0 };
+  const headPx = f.head;                       // in work pixels
+  const scale = (outH * s.head * z) / headPx;  // work px → output px
+  const crown = f.chin - headPx;
+  const topOut = outH * s.top - outH * ($('up').value / 100);
+  return { scale, ox: outW / 2 + outW * ($('side').value / 100) - f.cx * scale, oy: topOut - crown * scale, cx: f.cx, cy: f.chin - headPx / 2, s };
+}
+function render(outW, outH, guides) {
+  const c = newCanvas(outW, outH), x = c.getContext('2d');
+  const L = layout(outW, outH);
+  x.fillStyle = bg === 'keep' ? '#ffffff' : bg; x.fillRect(0, 0, outW, outH);
+  const b = +$('bright').value;
+  if (b) x.filter = `brightness(${100 + b}%)`;
+  x.save();
+  x.translate(L.ox, L.oy); x.scale(L.scale, L.scale);
+  x.translate(L.cx, L.cy); x.rotate(-(+$('rot').value) * Math.PI / 180); x.translate(-L.cx, -L.cy);
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(bg === 'keep' || !cut ? work : cut, 0, 0);
+  x.restore(); x.filter = 'none';
+  if (guides) {
+    const s = L.s;
+    x.strokeStyle = 'rgba(20,82,63,.85)'; x.setLineDash([6, 5]); x.lineWidth = Math.max(1, outW / 200);
+    const top = outH * s.top, chin = top + outH * s.head;
+    x.beginPath(); x.moveTo(0, top); x.lineTo(outW, top); x.moveTo(0, chin); x.lineTo(outW, chin); x.moveTo(outW / 2, 0); x.lineTo(outW / 2, outH); x.stroke();
+    x.setLineDash([]); x.font = `${Math.round(outW / 22)}px Inter, sans-serif`; x.fillStyle = 'rgba(20,82,63,.9)';
+    x.fillText('top of head', 6, top - 6); x.fillText('chin', 6, chin - 6);
+  }
+  return c;
+}
+function size() { const s = spec(); return [Math.round(s.w * MM), Math.round(s.h * MM)]; }
+let raf = 0;
+function draw() {
+  if (!work) return;
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    const [w, h] = size(), pv = $('prev'), k = 600 / h;
+    const c = render(Math.round(w * k), 600, $('guides').checked);
+    pv.width = c.width; pv.height = c.height; pv.getContext('2d').drawImage(c, 0, 0);
+    const s = spec();
+    $('info').textContent = `${s.w} × ${s.h} mm at 300 DPI = ${w} × ${h} pixels.`;
+  });
+}
+/* With the background gone, the real top of the head (hair included) can be measured from the mask. */
+function fitCrown(mask) {
+  // Look for the top of the hair between 0.95 and 0.45 box-heights above the eyes.
+  const x0 = Math.max(0, Math.round(face.cx - face.bw * 0.3)), w = Math.max(1, Math.round(face.bw * 0.6));
+  const top = Math.max(0, Math.round(face.eyeY - face.bh * 0.95)), h = Math.max(1, Math.round(face.eyeY - face.bh * 0.45) - top);
+  const d = mask.getContext('2d').getImageData(x0, top, w, h).data;
+  for (let y = 0; y < h; y++) {
+    let n = 0;
+    for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 128) n++;
+    if (n > w * 0.08) {
+      // Hair already at the top of the window (a bun, a cap): keep the normal estimate.
+      if (y > 0) face.head = face.chin - (top + y);
+      return;
+    }
+  }
+}
+async function removeBg() {
+  if (cut || bg === 'keep') return;
+  try {
+    bar.hidden = false;
+    setStatus(status, 'Making the background plain…', 'info');
+    const mask = await subjectMask(work, 'fast', (f, total) => { bar.firstChild.style.width = f * 100 + '%'; setStatus(status, `Downloading the background AI (first time only): ${Math.round(f * 100)}% of ${fmtBytes(total)}`, 'info'); });
+    cut = cutout(work, mask);
+    bar.hidden = true;
+    if (face) fitCrown(mask);
+    setStatus(status, face ? 'Done! Check the guide lines: the top of the head and the chin should be close to them.' : 'Done, but no face was found. Use the sliders to place the head between the guide lines.', face ? 'ok' : 'warn');
+  } catch (err) { bar.hidden = true; setStatus(status, 'Could not change the background (' + err.message + '). You can still use "Keep original".', 'warn'); }
+  draw();
+}
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    const img = await loadImage(file);
+    const s = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+    work = s < 1 ? hqResize(img, img.naturalWidth * s, img.naturalHeight * s) : toCanvas(img);
+    cut = null; face = null;
+    for (const id of ['zoom']) $(id).value = 100;
+    for (const id of ['up', 'side', 'bright']) $(id).value = 0;
+    setStatus(status, 'Finding your face…', 'info');
+    $('drop').hidden = true; $('work').hidden = false;
+    try { face = await findFace(work); } catch (err) { face = null; }
+    $('rot').value = face ? face.tilt.toFixed(1) : 0; $('rv').textContent = $('rot').value;
+    if (face && face.n > 1) setStatus(status, 'More than one face found. The biggest one is used. A passport photo should show only you.', 'warn');
+    draw();
+    await removeBg();
+  } catch (err) { setStatus(status, err.message, 'err'); }
+});
+$('preset').onchange = () => { $('customWrap').hidden = $('preset').value !== 'custom'; draw(); };
+for (const id of ['cw', 'ch', 'zoom', 'up', 'side', 'guides']) $(id).addEventListener('input', draw);
+$('rot').addEventListener('input', () => { $('rv').textContent = $('rot').value; draw(); });
+$('bright').addEventListener('input', () => { $('bv').textContent = $('bright').value; draw(); });
+$('bgs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; bg = b.dataset.v;
+  [...$('bgs').children].forEach(x => x.classList.toggle('on', x === b));
+  draw(); removeBg();
+};
+$('other').onclick = () => { $('work').hidden = true; $('drop').hidden = false; work = null; status.className = 'status'; };
+
+async function jpegWithDpi(c, quality) {
+  const blob = await exportCanvas(c, 'image/jpeg', quality);
+  const b = new Uint8Array(await blob.arrayBuffer());
+  if (b[3] === 0xE0 && b[6] === 0x4A) { b[13] = 1; b[14] = DPI >> 8; b[15] = DPI & 255; b[16] = DPI >> 8; b[17] = DPI & 255; }
+  return new Blob([b], { type: 'image/jpeg' });
+}
+$('dlOne').onclick = async () => {
+  const [w, h] = size(), c = render(w, h, false), limit = (+$('kb').value || 0) * 1024;
+  let blob = await jpegWithDpi(c, 0.95);
+  if (limit && blob.size > limit) {
+    let lo = 0.3, hi = 0.95, best = null;
+    for (let i = 0; i < 8; i++) { const q = (lo + hi) / 2, b = await jpegWithDpi(c, q); if (b.size <= limit) { best = b; lo = q; } else hi = q; }
+    if (!best) return setStatus(status, `Could not fit ${w} × ${h} px under ${$('kb').value} KB. Try a slightly bigger limit.`, 'err');
+    blob = best;
+  }
+  const s = spec();
+  downloadBlob(blob, `passport-photo-${s.w}x${s.h}mm.jpg`);
+  setStatus(status, `Done! ${w} × ${h} px, ${fmtBytes(blob.size)}.`, 'ok');
+};
+$('dlSheet').onclick = async () => {
+  const [w, h] = size(), one = render(w, h, false);
+  const [SW, SH] = $('sheet').value === 'a4' ? [2480, 3508] : [1800, 1200];
+  const gap = Math.round(3 * MM), cols = Math.floor((SW - gap) / (w + gap)), rows = Math.floor((SH - gap) / (h + gap));
+  if (cols < 1 || rows < 1) return setStatus(status, 'This photo size does not fit on the chosen paper.', 'err');
+  const c = newCanvas(SW, SH), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, SW, SH);
+  const ox = Math.round((SW - cols * w - (cols - 1) * gap) / 2), oy = Math.round((SH - rows * h - (rows - 1) * gap) / 2);
+  x.strokeStyle = '#bbb'; x.lineWidth = 2;
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    const px = ox + q * (w + gap), py = oy + r * (h + gap);
+    x.drawImage(one, px, py); x.strokeRect(px - 1, py - 1, w + 2, h + 2);
+  }
+  downloadBlob(await jpegWithDpi(c, 0.95), `passport-photos-sheet-${$('sheet').value}.jpg`);
+  setStatus(status, `Done! ${rows * cols} photos on one ${$('sheet').value === 'a4' ? 'A4' : '4 × 6 inch'} sheet. Print at 100% size (no "fit to page").`, 'ok');
+};
+</script>
+</body>
+</html>

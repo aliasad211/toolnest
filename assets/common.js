@@ -16,6 +16,7 @@ const TOOLS = [
   { href: 'image-compressor.html', ic: 'image-down', name: 'Compress Image to KB', cat: 'image', desc: 'Shrink a photo to 20KB, 50KB or 100KB for forms.' },
   { href: 'image-resizer.html', ic: 'scaling', name: 'Image Resizer', cat: 'image', desc: 'Resize to exact pixels, cm or inches, with handy presets.' },
   { href: 'crop-image.html', ic: 'crop', name: 'Crop Image', cat: 'image', desc: 'Cut out the part you need, free or in a fixed shape.' },
+  { href: 'passport-photo-maker.html', ic: 'square-user', name: 'Passport Photo Maker', cat: 'image', desc: 'Pakistani and other passport sizes with a white background.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
