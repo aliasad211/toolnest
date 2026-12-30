@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Blur Online: Blur Faces Automatically | Toolnest</title>
+<meta name="description" content="Automatically find and blur every face in a photo for privacy. Add or remove areas by hand, choose blur, pixelate or black box. Free, private, works offline in your browser.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/face-blur.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Face Blur", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Automatically find and blur every face in a photo for privacy. Add or remove areas by hand, choose blur, pixelate or black box. Free, private, works offline in your browser."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it find every face?", "acceptedAnswer": {"@type": "Answer", "text": "It finds most faces that look towards the camera. Very small, side-on or covered faces can be missed, so always check the photo. Use \"Search for smaller faces\" for group photos, or drag to add a box by hand."}}, {"@type": "Question", "name": "Is the blur strong enough to protect privacy?", "acceptedAnswer": {"@type": "Answer", "text": "At strength 40 or more, faces cannot be recognised. For the safest result use Black box."}}, {"@type": "Question", "name": "Is my photo sent to a server for face detection?", "acceptedAnswer": {"@type": "Answer", "text": "No. The face finder runs inside your browser, so the photo never leaves your device."}}, {"@type": "Question", "name": "Can I blur number plates or text too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drag a box over anything else you want to hide. For more options, use the Blur Image tool."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Face Blur</h1>
+    <p>Hide children's faces, bystanders or witnesses before you post a photo. Faces are found for you automatically.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a photo here or click to choose</strong>
+      <small>JPG, PNG, WebP. Faces are found on your device. Nothing is uploaded.</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div id="work" hidden>
+      <div class="row" style="margin-top:0">
+        <div class="field"><label for="effect">Effect</label>
+          <select id="effect"><option value="blur">Blur</option><option value="pixelate">Pixelate (mosaic)</option><option value="black">Black box</option></select>
+        </div>
+        <div class="field"><label for="str">Strength: <span id="sv">45</span></label><input type="range" id="str" min="1" max="100" value="45"></div>
+        <div class="field"><label for="shape">Shape</label>
+          <select id="shape"><option value="oval">Oval</option><option value="rect">Rectangle</option></select>
+        </div>
+      </div>
+      <p class="hint">Yellow boxes were found automatically. Missed a face? Drag on it to add a box. Tap ✕ to keep a face visible.</p>
+      <div id="stage"></div>
+      <div class="actions">
+        <button class="btn" id="go">Download photo</button>
+        <button class="btn secondary" id="again">Search for smaller faces</button>
+        <button class="btn secondary" id="other">Another photo</button>
+      </div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to blur faces in a photo</h2>
+    <ol>
+      <li>Choose a photo. Faces are found automatically and blurred.</li>
+      <li>Check the result. Drag on any missed face to add it, or tap ✕ on a face you want to keep.</li>
+      <li>Click <b>Download photo</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does it find every face?</summary><p>It finds most faces that look towards the camera. Very small, side-on or covered faces can be missed, so always check the photo. Use "Search for smaller faces" for group photos, or drag to add a box by hand.</p></details>
+    <details><summary>Is the blur strong enough to protect privacy?</summary><p>At strength 40 or more, faces cannot be recognised. For the safest result use Black box.</p></details>
+    <details><summary>Is my photo sent to a server for face detection?</summary><p>No. The face finder runs inside your browser, so the photo never leaves your device.</p></details>
+    <details><summary>Can I blur number plates or text too?</summary><p>Yes. Drag a box over anything else you want to hide. For more options, use the Blur Image tool.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script type="module">
+import { FilesetResolver, FaceDetector } from './assets/vendor/mediapipe/vision_bundle.mjs';
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, src, preview, k = 1, detector;
+const editor = new RegionEditor($('stage'), () => refresh());
+
+async function getDetector() {
+  if (detector) return detector;
+  const vision = await FilesetResolver.forVisionTasks(new URL('assets/vendor/mediapipe/wasm', location.href).href);
+  detector = await FaceDetector.createFromOptions(vision, {
+    baseOptions: { modelAssetPath: new URL('assets/vendor/mediapipe/blaze_face_short_range.tflite', location.href).href, delegate: 'CPU' },
+    runningMode: 'IMAGE', minDetectionConfidence: 0.45,
+  });
+  return detector;
+}
+const iou = (a, b) => {
+  const x1 = Math.max(a.x, b.x), y1 = Math.max(a.y, b.y), x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
+  const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+  return i / Math.min(a.w * a.h, b.w * b.h);
+};
+/* The face model looks at a small square, so also scan overlapping tiles to catch small faces in group photos. */
+async function findFaces(c, deep) {
+  const det = await getDetector(), found = [];
+  const run = (x, y, w, h) => {
+    const t = newCanvas(w, h); t.getContext('2d').drawImage(c, x, y, w, h, 0, 0, w, h);
+    for (const d of det.detect(t).detections) {
+      const b = d.boundingBox;
+      found.push({ x: x + b.originX, y: y + b.originY, w: b.width, h: b.height, s: d.categories[0].score });
+    }
+  };
+  run(0, 0, c.width, c.height);
+  for (const n of deep ? [2, 3, 4] : [2]) {
+    const tw = c.width / n * 1.5, th = c.height / n * 1.5;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const x = Math.max(0, Math.min(c.width - tw, i * c.width / n - tw / 6)), y = Math.max(0, Math.min(c.height - th, j * c.height / n - th / 6));
+      run(Math.round(x), Math.round(y), Math.round(Math.min(tw, c.width)), Math.round(Math.min(th, c.height)));
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  found.sort((a, b) => b.s - a.s);
+  const keep = [];
+  for (const f of found) if (!keep.some(q => iou(q, f) > 0.35)) keep.push(f);
+  // Grow each box a little so hair, chin and ears are covered too.
+  return keep.map(f => ({ x: Math.max(0, f.x - f.w * 0.15), y: Math.max(0, f.y - f.h * 0.3), w: f.w * 1.3, h: f.h * 1.45, auto: true }));
+}
+function opts() { return { mode: 'areas', effect: $('effect').value, strength: +$('str').value, oval: $('shape').value === 'oval' }; }
+function refresh() {
+  if (!preview) return;
+  const c = applyEffect(toCanvas(preview), editor.rects, { ...opts(), k: 1 });
+  const keep = editor.rects; editor.show(c); editor.rects = keep; editor.draw();
+}
+async function detect(deep) {
+  setStatus(status, deep ? 'Searching every part of the photo for small faces…' : 'Finding faces…', 'info');
+  try {
+    const faces = await findFaces(preview, deep);
+    const manual = editor.rects.filter(r => !r.auto);
+    editor.setRects([...manual, ...faces.filter(f => !manual.some(m => iou(m, f) > 0.3))]);
+    refresh();
+    const n = editor.rects.filter(r => r.auto).length;
+    setStatus(status, n ? `Found ${n} face(s). Check the photo, then download.` : 'No faces found. Drag on the photo to blur areas by hand.', n ? 'ok' : 'warn');
+  } catch (err) { setStatus(status, 'Face finder could not start (' + err.message + '). You can still drag boxes by hand.', 'warn'); }
+}
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    src = toCanvas(await loadImage(file));
+    const s = Math.min(1, 1400 / Math.max(src.width, src.height));
+    preview = s < 1 ? hqResize(src, src.width * s, src.height * s) : toCanvas(src);
+    k = src.width / preview.width;
+    editor.setRects([]);
+    $('drop').hidden = true; $('work').hidden = false;
+    refresh();
+    await detect(false);
+  } catch (err) { setStatus(status, err.message, 'err'); }
+});
+$('str').oninput = () => { $('sv').textContent = $('str').value; };
+$('str').onchange = refresh; $('effect').onchange = refresh; $('shape').onchange = refresh;
+$('again').onclick = () => detect(true);
+$('other').onclick = () => { $('work').hidden = true; $('drop').hidden = false; preview = null; status.className = 'status'; };
+$('go').onclick = async () => {
+  const c = applyEffect(toCanvas(src), editor.rects, { ...opts(), k });
+  const type = typeOfFile(file);
+  const blob = await exportCanvas(c, type, 0.92);
+  downloadBlob(blob, `${baseName(file.name)}-faces-blurred.${EXT[type]}`);
+  setStatus(status, `Done! ${editor.rects.length} area(s) hidden.`, 'ok');
+};
+</script>
+</body>
+</html>
