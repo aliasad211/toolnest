@@ -34,6 +34,7 @@ const TOOLS = [
   { href: 'face-blur.html', ic: 'scan-face', name: 'Face Blur', cat: 'image', desc: 'Find faces automatically and blur them for privacy.' },
   { href: 'image-color-picker.html', ic: 'pipette', name: 'Image Color Picker', cat: 'image', desc: 'Pick any colour from a photo and get HEX, RGB and HSL.' },
   { href: 'favicon-generator.html', ic: 'app-window', name: 'Favicon Generator', cat: 'image', desc: 'Make favicon.ico and app icons from an image or text.' },
+  { href: 'image-to-base64.html', ic: 'binary', name: 'Image to Base64', cat: 'image', desc: 'Turn an image into a Base64 data URI, and back again.' },
   { href: 'ai-image-metadata-remover.html', ic: 'sparkles', name: 'AI Image Metadata Remover', cat: 'ai', desc: 'Find and strip AI tags, C2PA and EXIF data from images.' },
   { href: 'word-counter.html', ic: 'whole-word', name: 'Word Counter', cat: 'study', desc: 'Count words, sentences and reading time (Urdu too).' },
 ];

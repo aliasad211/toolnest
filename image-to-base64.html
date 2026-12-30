@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to Base64 Converter (and Base64 to Image) | Toolnest</title>
+<meta name="description" content="Convert JPG, PNG, WebP, GIF or SVG to a Base64 data URI for HTML, CSS or JSON, or decode Base64 back to an image. Copy in one click. Free and private.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/image-to-base64.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to Base64", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert JPG, PNG, WebP, GIF or SVG to a Base64 data URI for HTML, CSS or JSON, or decode Base64 back to an image. Copy in one click. Free and private."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use Base64 images?", "acceptedAnswer": {"@type": "Answer", "text": "For small icons, logos in email signatures, single-file HTML pages and API requests that need the image inside the text. For big photos a normal image file is better, because Base64 makes the data about 33% larger."}}, {"@type": "Question", "name": "How do I turn Base64 back into an image?", "acceptedAnswer": {"@type": "Answer", "text": "Switch to \"Base64 → Image\", paste the text (with or without the data:image… start) and click Show image. Then download it."}}, {"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs in your browser."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Image to Base64</h1>
+    <p>Turn an image into a Base64 string for HTML, CSS, email templates or APIs, or turn Base64 back into a picture.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="seg" id="mode" style="margin-bottom:16px"><button type="button" class="on" data-v="enc">Image → Base64</button><button type="button" data-v="dec">Base64 → Image</button></div>
+    <div id="enc">
+      <div class="drop" id="drop">
+        <strong>Drop an image here or click to choose</strong>
+        <small>JPG, PNG, WebP, GIF, SVG, ICO. Nothing is uploaded.</small>
+        <input type="file" accept="image/*,.svg,.ico">
+      </div>
+      <div id="encOut" hidden>
+        <div class="row"><img id="prev" alt="Preview" style="max-height:140px;max-width:100%;border-radius:10px;border:1px solid #ece6da"><p class="hint" id="meta"></p></div>
+        <div class="row">
+          <div class="field"><label for="as">Copy as</label>
+            <select id="as">
+              <option value="uri">Data URI (data:image/…;base64,…)</option>
+              <option value="raw">Base64 only</option>
+              <option value="img">HTML &lt;img&gt; tag</option>
+              <option value="css">CSS background-image</option>
+              <option value="md">Markdown image</option>
+              <option value="json">JSON value</option>
+            </select>
+          </div>
+        </div>
+        <div class="row"><textarea id="code" class="code-out" readonly spellcheck="false" aria-label="Base64 result"></textarea></div>
+        <div class="actions"><button class="btn" id="copy">Copy</button><button class="btn secondary" id="saveTxt">Download .txt</button></div>
+      </div>
+    </div>
+    <div id="dec" hidden>
+      <div class="field"><label for="b64">Paste Base64 or a data URI</label><textarea id="b64" class="code-out" spellcheck="false" placeholder="data:image/png;base64,iVBORw0KGgo…"></textarea></div>
+      <div class="actions"><button class="btn" id="show">Show image</button></div>
+      <div id="decOut" hidden>
+        <img id="decImg" class="result-img checker" alt="Decoded image">
+        <p class="hint" id="decMeta" style="text-align:center"></p>
+        <div class="actions" style="justify-content:center"><button class="btn" id="saveImg">Download image</button></div>
+      </div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to convert an image to Base64</h2>
+    <ol>
+      <li>Choose an image.</li>
+      <li>Pick how you want it: data URI, plain Base64, HTML, CSS, Markdown or JSON.</li>
+      <li>Click <b>Copy</b> and paste it into your code.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>When should I use Base64 images?</summary><p>For small icons, logos in email signatures, single-file HTML pages and API requests that need the image inside the text. For big photos a normal image file is better, because Base64 makes the data about 33% larger.</p></details>
+    <details><summary>How do I turn Base64 back into an image?</summary><p>Switch to "Base64 → Image", paste the text (with or without the data:image… start) and click Show image. Then download it.</p></details>
+    <details><summary>Is my image uploaded?</summary><p>No. The conversion runs in your browser.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let uri = '', file, decBlob, decExt = 'png';
+
+$('mode').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...$('mode').children].forEach(x => x.classList.toggle('on', x === b));
+  $('enc').hidden = b.dataset.v !== 'enc'; $('dec').hidden = b.dataset.v !== 'dec'; status.className = 'status';
+};
+function readAsDataURL(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); }); }
+function render() {
+  const raw = uri.split(',')[1] || '', mime = uri.slice(5, uri.indexOf(';'));
+  const out = { uri, raw, img: `<img src="${uri}" alt="">`, css: `background-image: url("${uri}");`, md: `![image](${uri})`, json: JSON.stringify({ mime, data: raw }) }[$('as').value];
+  $('code').value = out;
+}
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    uri = await readAsDataURL(file);
+    if (!/^data:image\//.test(uri)) uri = uri.replace(/^data:[^;]*/, 'data:image/' + (file.name.split('.').pop() || 'png'));
+    $('prev').src = uri;
+    const len = uri.split(',')[1].length;
+    $('meta').textContent = `${file.name}: ${fmtBytes(file.size)} file → ${fmtBytes(len)} of Base64 text (${len.toLocaleString()} characters).`;
+    render(); $('encOut').hidden = false;
+    if (file.size > 200 * 1024) setStatus(status, 'Tip: this image is large. Base64 works best for small icons and logos. Compress it first for faster pages.', 'warn');
+    else status.className = 'status';
+  } catch (err) { setStatus(status, 'Could not read this file.', 'err'); }
+});
+$('as').onchange = render;
+$('copy').onclick = e => copyText($('code').value, e.target);
+$('saveTxt').onclick = () => downloadBlob(new Blob([$('code').value], { type: 'text/plain' }), baseName(file.name) + '-base64.txt');
+
+function sniff(b) {
+  if (b[0] === 0x89 && b[1] === 0x50) return ['image/png', 'png'];
+  if (b[0] === 0xFF && b[1] === 0xD8) return ['image/jpeg', 'jpg'];
+  if (b[0] === 0x47 && b[1] === 0x49) return ['image/gif', 'gif'];
+  if (b[0] === 0x52 && b[8] === 0x57) return ['image/webp', 'webp'];
+  if (b[0] === 0 && b[2] === 1) return ['image/x-icon', 'ico'];
+  if (b[0] === 0x3C) return ['image/svg+xml', 'svg'];
+  return ['', ''];
+}
+$('show').onclick = () => {
+  try {
+    let t = $('b64').value.trim().replace(/^["']|["']$/g, '');
+    const m = t.match(/^data:([^;,]+)?(;base64)?,/);
+    if (m) t = t.slice(m[0].length);
+    t = t.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    const bin = atob(t), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    let [mime, ext] = sniff(bytes);
+    if (!mime && m && m[1]) { mime = m[1]; ext = mime.split('/')[1]; }
+    if (!mime) throw new Error('This does not look like an image.');
+    decBlob = new Blob([bytes], { type: mime }); decExt = ext.replace('svg+xml', 'svg');
+    $('decImg').src = URL.createObjectURL(decBlob);
+    $('decImg').onload = () => { $('decMeta').textContent = `${mime}, ${$('decImg').naturalWidth} × ${$('decImg').naturalHeight} px, ${fmtBytes(bytes.length)}`; };
+    $('decOut').hidden = false; status.className = 'status';
+  } catch (err) { $('decOut').hidden = true; setStatus(status, err.message.includes('image') ? err.message : 'This is not valid Base64 text. Check that you copied all of it.', 'err'); }
+};
+$('saveImg').onclick = () => downloadBlob(decBlob, 'image.' + decExt);
+</script>
+</body>
+</html>
