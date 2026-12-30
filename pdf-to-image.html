@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to JPG / PNG Converter Online Free | Toolnest</title>
+<meta name="description" content="Convert every page of a PDF into high quality JPG or PNG images. Download one page or all pages as ZIP. Free and private.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/pdf-to-image.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>PDF to JPG / PNG</h1>
+    <p>Save PDF pages as images for WhatsApp, slides or social media.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="row" style="margin-top:0">
+      <div class="field">
+        <label for="fmt">Format</label>
+        <select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+      </div>
+      <div class="field">
+        <label for="scale">Quality</label>
+        <select id="scale"><option value="1">Normal (72 DPI)</option><option value="2" selected>High (144 DPI)</option><option value="3">Very high (216 DPI)</option></select>
+      </div>
+    </div>
+    <div class="drop" id="drop" style="margin-top:16px">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>Pages appear below as images</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div class="actions" id="acts" hidden><button class="btn" id="zip">Download all (ZIP)</button></div>
+    <div class="status" id="status"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to convert PDF to images</h2>
+    <ol>
+      <li>Pick JPG or PNG and the quality.</li>
+      <li>Choose your PDF. Each page turns into an image.</li>
+      <li>Click a page to download it, or download all pages as a ZIP.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>JPG or PNG – which is better?</summary><p>JPG files are smaller and good for photos. PNG is sharper for text and diagrams.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+setupPdfJs();
+let results = [];
+const status = document.getElementById('status');
+const thumbs = document.getElementById('thumbs');
+
+setupDrop(document.getElementById('drop'), async fs => {
+  const file = fs[0];
+  const fmt = document.getElementById('fmt').value;
+  const ext = fmt === 'image/png' ? 'png' : 'jpg';
+  const scale = +document.getElementById('scale').value;
+  results = []; thumbs.innerHTML = ''; document.getElementById('acts').hidden = true;
+  try {
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    for (let i = 1; i <= pdf.numPages; i++) {
+      setStatus(status, `Converting page ${i} of ${pdf.numPages}…`);
+      const page = await pdf.getPage(i);
+      const vp = page.getViewport({ scale });
+      const c = document.createElement('canvas');
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const blob = await canvasToBlob(c, fmt, 0.9);
+      const name = `${baseName(file.name)}-page-${i}.${ext}`;
+      results.push({ name, blob });
+      const fig = document.createElement('figure');
+      fig.innerHTML = `<img alt="Page ${i}" src="${URL.createObjectURL(blob)}"><figcaption>Page ${i} · ${fmtBytes(blob.size)}<br><button class="btn small secondary">Download</button></figcaption>`;
+      fig.querySelector('button').onclick = () => downloadBlob(blob, name);
+      thumbs.appendChild(fig);
+    }
+    document.getElementById('acts').hidden = false;
+    setStatus(status, `Done! ${pdf.numPages} page(s) converted.`, 'ok');
+  } catch (err) { setStatus(status, 'Error: ' + err.message, 'err'); }
+});
+
+document.getElementById('zip').onclick = async () => {
+  const zip = new JSZip();
+  results.forEach(r => zip.file(r.name, r.blob));
+  downloadBlob(await zip.generateAsync({ type: 'blob' }), 'pdf-images.zip');
+};
+</script>
+</body>
+</html>
