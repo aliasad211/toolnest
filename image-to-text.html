@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to Text (OCR) Urdu and English: Free Online | Toolnest</title>
+<meta name="description" content="Copy Urdu and English text from photos, screenshots, news cuttings and scanned PDFs. Free OCR that runs in your browser, no upload, no sign-up.">
+<link rel="canonical" href="https://yourdomain.com/image-to-text.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to Text (OCR) Urdu", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Copy Urdu and English text from photos, screenshots, news cuttings and scanned PDFs. Free OCR that runs in your browser, no upload, no sign-up."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it read Urdu Nastaliq text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it reads printed Urdu from newspapers, books and screenshots. Clear, straight, well-lit pictures work best. Handwritten Urdu and very fancy fonts are much harder and may come out with mistakes."}}, {"@type": "Question", "name": "How do I get better results?", "acceptedAnswer": {"@type": "Answer", "text": "Take the photo straight from above in good light, crop away everything except the text, and pick the right page type. Big, sharp letters give the best result."}}, {"@type": "Question", "name": "Can it read a scanned PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose the PDF and every page is read one by one. For PDFs that already contain real text, the Extract Text from PDF tool is faster and exact."}}, {"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The text is read inside your browser, so your documents stay private."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Image to Text (OCR) Urdu</h1>
+    <p>Turn a photo of a page, a screenshot or a scanned PDF into text you can copy and edit, in Urdu, English or both.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="row" style="margin-top:0">
+      <div class="field"><label for="lang">Language in the picture</label>
+        <select id="lang">
+          <option value="urd+eng">Urdu and English</option>
+          <option value="urd">Urdu only</option>
+          <option value="eng">English only</option>
+        </select>
+      </div>
+      <div class="field"><label for="layout">Page type</label>
+        <select id="layout">
+          <option value="3">Normal page or screenshot</option>
+          <option value="4">One column of text</option>
+          <option value="6">One block or paragraph</option>
+          <option value="7">A single line</option>
+          <option value="11">Scattered text (posters, forms)</option>
+        </select>
+      </div>
+    </div>
+    <div class="drop" id="drop" style="margin-top:16px">
+      <strong>Drop an image or scanned PDF here, or click to choose</strong>
+      <small>JPG, PNG, WebP, screenshot or PDF. You can also paste with Ctrl+V. Nothing is uploaded.</small>
+      <input type="file" accept="image/*,application/pdf">
+    </div>
+    <div class="progress" id="bar" hidden><i></i></div>
+    <div class="status" id="status"></div>
+    <div id="result" hidden>
+      <div class="row"><textarea id="out" spellcheck="false" aria-label="Recognised text"></textarea></div>
+      <div class="actions">
+        <button class="btn" id="copy">Copy text</button>
+        <button class="btn secondary" id="save">Download .txt</button>
+        <button class="btn secondary" id="dir" type="button">Switch right-to-left / left-to-right</button>
+      </div>
+      <p class="hint">OCR is never perfect. Read the text once and fix any wrong letters before you use it.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to get text from an image</h2>
+    <ol>
+      <li>Choose the language: Urdu, English or both.</li>
+      <li>Choose a photo, screenshot or scanned PDF. The first time, the language files (about 4 MB) load once.</li>
+      <li>Wait a few seconds, then copy the text or download it as a .txt file.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does it read Urdu Nastaliq text?</summary><p>Yes, it reads printed Urdu from newspapers, books and screenshots. Clear, straight, well-lit pictures work best. Handwritten Urdu and very fancy fonts are much harder and may come out with mistakes.</p></details>
+    <details><summary>How do I get better results?</summary><p>Take the photo straight from above in good light, crop away everything except the text, and pick the right page type. Big, sharp letters give the best result.</p></details>
+    <details><summary>Can it read a scanned PDF?</summary><p>Yes. Choose the PDF and every page is read one by one. For PDFs that already contain real text, the Extract Text from PDF tool is faster and exact.</p></details>
+    <details><summary>Is my image uploaded?</summary><p>No. The text is read inside your browser, so your documents stay private.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script src="assets/vendor/tesseract/tesseract.min.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status'), bar = $('bar');
+let worker = null, workerLang = '', busy = false, name = 'text';
+const base = new URL('assets/vendor/tesseract/', location.href).href;
+
+async function getWorker(lang) {
+  if (worker && workerLang === lang) return worker;
+  if (worker) await worker.terminate();
+  setStatus(status, 'Loading the OCR engine and language files (first time only)…', 'info');
+  worker = await Tesseract.createWorker(lang.split('+'), 1, {
+    workerPath: base + 'worker.min.js', corePath: base + 'core', langPath: base + 'lang', gzip: true,
+    logger: m => { if (m.status === 'recognizing text') bar.firstChild.style.width = (m.progress * 100) + '%'; },
+  });
+  workerLang = lang;
+  return worker;
+}
+/* Small pictures are enlarged: the OCR reads letters best when they are about 30 px tall. */
+function prepare(src) {
+  const { w, h } = srcSize(src);
+  const s = w < 1600 ? Math.min(3, 1600 / w) : (w > 4000 ? 4000 / w : 1);
+  const W = Math.round(w * s), H = Math.round(h * s), pad = Math.round(Math.max(W, H) * 0.04);
+  const inner = s < 1 ? hqResize(src, W, H) : src;
+  // A white border helps the OCR find the first and last lines.
+  const c = newCanvas(W + pad * 2, H + pad * 2), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(inner, pad, pad, W, H);
+  return c;
+}
+async function pdfPages(f) {
+  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, out = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const p = await pdf.getPage(i), vp = p.getViewport({ scale: 2.2 });
+    const c = newCanvas(vp.width, vp.height);
+    await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    out.push(c);
+  }
+  return out;
+}
+async function run(f) {
+  if (busy) return;
+  busy = true; $('result').hidden = true;
+  try {
+    name = baseName(f.name || 'pasted');
+    const lang = $('lang').value;
+    const pages = f.type === 'application/pdf' ? await pdfPages(f) : [await loadImage(f)];
+    const w = await getWorker(lang);
+    await w.setParameters({ tessedit_pageseg_mode: $('layout').value, preserve_interword_spaces: '1' });
+    const texts = [];
+    bar.hidden = false;
+    for (let i = 0; i < pages.length; i++) {
+      setStatus(status, pages.length > 1 ? `Reading page ${i + 1} of ${pages.length}…` : 'Reading the text…', 'info');
+      bar.firstChild.style.width = '0';
+      const { data } = await w.recognize(prepare(pages[i]));
+      texts.push((pages.length > 1 ? `--- Page ${i + 1} ---\n` : '') + data.text.trim());
+    }
+    bar.hidden = true;
+    const all = texts.join('\n\n');
+    $('out').value = all;
+    $('out').classList.toggle('rtl', /[\u0600-\u06FF]/.test(all) && (all.match(/[\u0600-\u06FF]/g) || []).length > (all.match(/[A-Za-z]/g) || []).length);
+    $('result').hidden = false;
+    const words = (all.match(/\S+/g) || []).length;
+    setStatus(status, words ? `Done! ${words} words found.` : 'No text found. Try a sharper photo, crop to the text, or change the language and page type.', words ? 'ok' : 'warn');
+  } catch (err) { bar.hidden = true; setStatus(status, 'Could not read this file: ' + err.message, 'err'); }
+  finally { busy = false; }
+}
+setupDrop($('drop'), fs => run(fs[0]));
+document.addEventListener('paste', e => { const f = [...e.clipboardData.files].find(x => x.type.startsWith('image/')); if (f) run(f); });
+$('copy').onclick = e => copyText($('out').value, e.target);
+$('save').onclick = () => downloadBlob(new Blob([$('out').value], { type: 'text/plain;charset=utf-8' }), name + '.txt');
+$('dir').onclick = () => $('out').classList.toggle('rtl');
+</script>
+</body>
+</html>
