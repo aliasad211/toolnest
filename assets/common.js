@@ -3,6 +3,7 @@ const SITE_NAME = 'Toolnest';
 
 /* cat: pdf | ai | image | study. ic: key into ICONS. */
 const TOOLS = [
+  { href: 'image-to-pdf.html', ic: 'file-image', name: 'Image to PDF', cat: 'pdf', desc: 'Turn JPG, PNG or WebP photos into one neat PDF.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };

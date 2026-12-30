@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to PDF Converter – JPG, PNG to PDF Free | Toolnest</title>
+<meta name="description" content="Convert JPG, PNG and WebP images into a single PDF. Choose A4 or original size and margins. Free, works offline in your browser.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/image-to-pdf.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Image to PDF</h1>
+    <p>Turn photos of notes, documents or assignments into one clean PDF.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop images here or click to choose</strong>
+      <small>JPG, PNG, WebP. Add as many as you like.</small>
+      <input type="file" accept="image/*" multiple>
+    </div>
+    <ul class="file-list" id="list"></ul>
+    <div class="row">
+      <div class="field">
+        <label for="size">Page size</label>
+        <select id="size">
+          <option value="a4p">A4 portrait</option>
+          <option value="a4l">A4 landscape</option>
+          <option value="letter">US Letter</option>
+          <option value="fit">Same as image</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="margin">Margin</label>
+        <select id="margin">
+          <option value="0">None</option>
+          <option value="20" selected>Small</option>
+          <option value="40">Large</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="go" disabled>Convert to PDF</button>
+      <button class="btn secondary" id="clear">Clear</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to convert images to PDF</h2>
+    <ol>
+      <li>Add your images. Reorder them with the arrow buttons.</li>
+      <li>Choose the page size and margin.</li>
+      <li>Click <b>Convert to PDF</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Can I convert phone camera photos?</summary><p>Yes. JPG and PNG photos from any phone work. HEIC files must be converted to JPG first.</p></details>
+    <details><summary>Will the quality drop?</summary><p>JPG and PNG images are placed in the PDF without re-compressing them.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+let files = [];
+const list = document.getElementById('list');
+const go = document.getElementById('go');
+const status = document.getElementById('status');
+const SIZES = { a4p: [595.28, 841.89], a4l: [841.89, 595.28], letter: [612, 792] };
+
+function draw() {
+  list.innerHTML = files.map((f, i) => `<li>
+    <span class="name">${i + 1}. ${escapeHtml(f.name)}</span><span class="size">${fmtBytes(f.size)}</span>
+    <button data-a="up" data-i="${i}">↑</button><button data-a="down" data-i="${i}">↓</button><button data-a="del" data-i="${i}">✕</button>
+  </li>`).join('');
+  go.disabled = !files.length;
+}
+list.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.a === 'del') files.splice(i, 1);
+  if (b.dataset.a === 'up' && i > 0) [files[i - 1], files[i]] = [files[i], files[i - 1]];
+  if (b.dataset.a === 'down' && i < files.length - 1) [files[i + 1], files[i]] = [files[i], files[i + 1]];
+  draw();
+});
+setupDrop(document.getElementById('drop'), fs => { files.push(...fs.filter(f => f.type.startsWith('image/'))); draw(); });
+document.getElementById('clear').onclick = () => { files = []; draw(); status.className = 'status'; };
+
+async function embed(pdf, file) {
+  const bytes = await file.arrayBuffer();
+  if (file.type === 'image/jpeg') return pdf.embedJpg(bytes);
+  if (file.type === 'image/png') return pdf.embedPng(bytes);
+  // WebP, GIF, BMP etc: convert through a canvas first.
+  const img = await loadImage(file);
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  c.getContext('2d').drawImage(img, 0, 0);
+  return pdf.embedPng(await (await canvasToBlob(c, 'image/png')).arrayBuffer());
+}
+
+go.onclick = async () => {
+  go.disabled = true;
+  try {
+    const pdf = await PDFLib.PDFDocument.create();
+    const margin = +document.getElementById('margin').value;
+    const size = document.getElementById('size').value;
+    for (let i = 0; i < files.length; i++) {
+      setStatus(status, `Adding image ${i + 1} of ${files.length}…`);
+      const img = await embed(pdf, files[i]);
+      let [pw, ph] = size === 'fit' ? [img.width + margin * 2, img.height + margin * 2] : SIZES[size];
+      const page = pdf.addPage([pw, ph]);
+      const scale = Math.min((pw - margin * 2) / img.width, (ph - margin * 2) / img.height, size === 'fit' ? 1 : Infinity);
+      const w = img.width * scale, h = img.height * scale;
+      page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+    }
+    const bytes = await pdf.save();
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'images.pdf');
+    setStatus(status, `Done! PDF with ${files.length} page(s) created (${fmtBytes(bytes.length)}).`, 'ok');
+  } catch (err) { setStatus(status, 'Error: ' + err.message, 'err'); }
+  go.disabled = !files.length;
+};
+</script>
+</body>
+</html>
