@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Color Picker: HEX, RGB from Photo | Toolnest</title>
+<meta name="description" content="Pick any colour from an image or screenshot and copy its HEX, RGB or HSL code. Zoom loupe for exact pixels and an automatic colour palette. Free, no upload.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/image-color-picker.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Color Picker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pick any colour from an image or screenshot and copy its HEX, RGB or HSL code. Zoom loupe for exact pixels and an automatic colour palette. Free, no upload."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a HEX colour code?", "acceptedAnswer": {"@type": "Answer", "text": "A HEX code such as #14523F is the usual way to write a colour for websites, Canva, Photoshop and PowerPoint. RGB and HSL describe the same colour in a different way."}}, {"@type": "Question", "name": "Can I pick a colour from a website or another app?", "acceptedAnswer": {"@type": "Answer", "text": "In Chrome and Edge on a computer, click \"Pick a colour from anywhere on screen\". In other browsers, take a screenshot and paste it here."}}, {"@type": "Question", "name": "How is the colour palette made?", "acceptedAnswer": {"@type": "Answer", "text": "Toolnest groups similar pixels together and shows the six colours that cover most of the image, from most to least common."}}, {"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens in your browser."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Image Color Picker</h1>
+    <p>Click anywhere on a photo, logo or screenshot to get the exact colour code, plus the main colours of the image.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop an image here or click to choose</strong>
+      <small>JPG, PNG, WebP or a screenshot. You can also paste with Ctrl+V.</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div class="actions" id="eyeWrap" hidden><button class="btn secondary" id="eye" type="button">Pick a colour from anywhere on screen</button></div>
+    <div id="work" hidden>
+      <div id="stage" style="cursor:crosshair"></div>
+      <p class="hint" style="text-align:center">Move over the image to zoom, click to pick a colour.</p>
+      <div class="row" style="align-items:stretch">
+        <div id="cur" style="width:120px;min-height:120px;border-radius:16px;border:1px solid #ece6da"></div>
+        <div class="field" style="flex:2">
+          <div class="file-list" id="codes"></div>
+        </div>
+      </div>
+      <h3 style="margin:22px 0 4px">Main colours in this image</h3>
+      <div class="swatches" id="palette"></div>
+      <h3 style="margin:22px 0 4px">Colours you picked</h3>
+      <div class="swatches" id="picked"><span class="hint">None yet. Click on the image.</span></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to pick a colour from an image</h2>
+    <ol>
+      <li>Choose an image, or paste a screenshot with Ctrl+V.</li>
+      <li>Move over the picture. The zoom circle shows the exact pixel.</li>
+      <li>Click to pick it, then copy the HEX, RGB or HSL code.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is a HEX colour code?</summary><p>A HEX code such as #14523F is the usual way to write a colour for websites, Canva, Photoshop and PowerPoint. RGB and HSL describe the same colour in a different way.</p></details>
+    <details><summary>Can I pick a colour from a website or another app?</summary><p>In Chrome and Edge on a computer, click "Pick a colour from anywhere on screen". In other browsers, take a screenshot and paste it here.</p></details>
+    <details><summary>How is the colour palette made?</summary><p>Toolnest groups similar pixels together and shows the six colours that cover most of the image, from most to least common.</p></details>
+    <details><summary>Is my image uploaded?</summary><p>No. Everything happens in your browser.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let src, ctx, picked = [];
+const stage = new Stage($('stage'));
+const loupe = document.createElement('canvas');
+loupe.width = loupe.height = 132;
+loupe.style.cssText = 'position:absolute;width:132px;height:132px;border-radius:99px;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;display:none';
+$('stage').appendChild(loupe);
+
+const hex = (r, g, b) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+function hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  let h = 0, s = 0;
+  if (mx !== mn) {
+    const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+    h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
+  }
+  return `hsl(${Math.round(h)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+}
+function showCodes([r, g, b]) {
+  $('cur').style.background = `rgb(${r},${g},${b})`;
+  const items = [['HEX', hex(r, g, b)], ['RGB', `rgb(${r}, ${g}, ${b})`], ['HSL', hsl(r, g, b)]];
+  $('codes').innerHTML = items.map(([k, v]) => `<li><span class="name"><b>${k}</b> &nbsp;${v}</span><button type="button" data-v="${v}">Copy</button></li>`).join('');
+}
+$('codes').onclick = e => { const b = e.target.closest('button'); if (b) copyText(b.dataset.v, b); };
+function swatch(rgb, label) { const h = hex(...rgb); return `<button type="button" class="swatch" data-v="${h}" title="Copy ${h}"><i style="background:${h}"></i>${h}${label ? ' · ' + label : ''}</button>`; }
+['palette', 'picked'].forEach(id => $(id).addEventListener('click', e => { const b = e.target.closest('.swatch'); if (b) { copyText(b.dataset.v, b); showCodes(b.dataset.v.slice(1).match(/../g).map(x => parseInt(x, 16))); } }));
+
+function pixel(x, y) { const d = ctx.getImageData(Math.min(src.width - 1, x | 0), Math.min(src.height - 1, y | 0), 1, 1).data; return [d[0], d[1], d[2]]; }
+
+/* Simple k-means on a small copy of the image. */
+function palette(k = 6) {
+  const s = hqResize(src, Math.min(80, src.width), Math.max(1, Math.round(Math.min(80, src.width) * src.height / src.width)));
+  const d = s.getContext('2d').getImageData(0, 0, s.width, s.height).data, px = [];
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) px.push([d[i], d[i + 1], d[i + 2]]);
+  if (!px.length) return [];
+  let cs = Array.from({ length: k }, (_, i) => px[Math.floor((i + 0.5) * px.length / k)].slice());
+  let counts;
+  for (let it = 0; it < 12; it++) {
+    const sum = cs.map(() => [0, 0, 0]); counts = cs.map(() => 0);
+    for (const p of px) {
+      let bi = 0, bd = 1e9;
+      cs.forEach((c, i) => { const dd = (c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2; if (dd < bd) { bd = dd; bi = i; } });
+      sum[bi][0] += p[0]; sum[bi][1] += p[1]; sum[bi][2] += p[2]; counts[bi]++;
+    }
+    cs = cs.map((c, i) => counts[i] ? sum[i].map(v => Math.round(v / counts[i])) : c);
+  }
+  return cs.map((c, i) => ({ c, n: counts[i] })).filter(o => o.n).sort((a, b) => b.n - a.n).map(o => ({ c: o.c, pct: Math.round(o.n / px.length * 100) }));
+}
+
+async function open(f) {
+  try {
+    src = toCanvas(await loadImage(f)); ctx = src.getContext('2d', { willReadFrequently: true });
+    stage.show(src); stage.el.appendChild(loupe);
+    $('work').hidden = false; status.className = 'status';
+    $('palette').innerHTML = palette().map(o => swatch(o.c, o.pct + '%')).join('');
+    showCodes(pixel(src.width / 2, src.height / 2));
+  } catch (err) { setStatus(status, err.message, 'err'); }
+}
+setupDrop($('drop'), fs => open(fs[0]));
+document.addEventListener('paste', e => { const f = [...e.clipboardData.files].find(x => x.type.startsWith('image/')); if (f) open(f); });
+
+$('stage').addEventListener('pointermove', e => {
+  if (!src) return;
+  const p = stage.toImage(e), r = stage.view.getBoundingClientRect(), sr = $('stage').getBoundingClientRect();
+  const lx = loupe.getContext('2d'), n = 11;
+  lx.imageSmoothingEnabled = false;
+  lx.fillStyle = '#fff'; lx.fillRect(0, 0, 132, 132);
+  lx.drawImage(src, Math.floor(p.x) - 5, Math.floor(p.y) - 5, n, n, 0, 0, 132, 132);
+  lx.strokeStyle = '#000'; lx.lineWidth = 2; lx.strokeRect(60, 60, 12, 12);
+  lx.strokeStyle = '#fff'; lx.lineWidth = 1; lx.strokeRect(59, 59, 14, 14);
+  const x = e.clientX - sr.left, y = e.clientY - sr.top;
+  loupe.style.left = Math.min(sr.width - 136, x + 18) + 'px';
+  loupe.style.top = (y > 150 ? y - 150 : y + 18) + 'px';
+  loupe.style.display = 'block';
+  $('cur').style.background = `rgb(${pixel(p.x, p.y).join(',')})`;
+});
+$('stage').addEventListener('pointerleave', () => { loupe.style.display = 'none'; });
+$('stage').addEventListener('click', e => {
+  if (!src) return;
+  const p = stage.toImage(e), c = pixel(p.x, p.y);
+  addPicked(c);
+});
+function addPicked(c) {
+  showCodes(c);
+  picked.unshift(c); picked = picked.slice(0, 16);
+  $('picked').innerHTML = picked.map(x => swatch(x)).join('');
+}
+if ('EyeDropper' in window) {
+  $('eyeWrap').hidden = false;
+  $('eye').onclick = async () => {
+    try {
+      const r = await new EyeDropper().open();
+      $('work').hidden = false;
+      addPicked(r.sRGBHex.slice(1).match(/../g).map(x => parseInt(x, 16)));
+    } catch { /* cancelled */ }
+  };
+}
+</script>
+</body>
+</html>

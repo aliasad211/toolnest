@@ -32,6 +32,7 @@ const TOOLS = [
   { href: 'image-watermark.html', ic: 'copyright', name: 'Add Watermark to Photo', cat: 'image', desc: 'Put your name or logo on photos before you share them.' },
   { href: 'blur-image.html', ic: 'blend', name: 'Blur Image', cat: 'image', desc: 'Blur or pixelate the whole photo or just some parts.' },
   { href: 'face-blur.html', ic: 'scan-face', name: 'Face Blur', cat: 'image', desc: 'Find faces automatically and blur them for privacy.' },
+  { href: 'image-color-picker.html', ic: 'pipette', name: 'Image Color Picker', cat: 'image', desc: 'Pick any colour from a photo and get HEX, RGB and HSL.' },
   { href: 'ai-image-metadata-remover.html', ic: 'sparkles', name: 'AI Image Metadata Remover', cat: 'ai', desc: 'Find and strip AI tags, C2PA and EXIF data from images.' },
   { href: 'word-counter.html', ic: 'whole-word', name: 'Word Counter', cat: 'study', desc: 'Count words, sentences and reading time (Urdu too).' },
 ];
