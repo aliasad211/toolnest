@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Watermark to Photo Online Free | Toolnest</title>
+<meta name="description" content="Put your name, shop name, phone number or logo on photos before sharing. Choose position, size, opacity and angle, or repeat it across the photo. Urdu text supported. Batch and free.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/image-watermark.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Add Watermark to Photo", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Put your name, shop name, phone number or logo on photos before sharing. Choose position, size, opacity and angle, or repeat it across the photo. Urdu text supported. Batch and free."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where should I put the watermark so nobody can crop it out?", "acceptedAnswer": {"@type": "Answer", "text": "A corner watermark is easy to crop. Turn on \"Repeat across the photo\" with low opacity (20–35%) for product and design photos you want to protect."}}, {"@type": "Question", "name": "Can I add my shop's phone number?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type something like \"Ali Fabrics · 0300-1234567\". It works in Urdu too."}}, {"@type": "Question", "name": "Will all photos get the watermark in the same place?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Size is set as a percentage of each photo's width, so it looks the same on big and small photos."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The watermark is added in your browser."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Add Watermark to Photo</h1>
+    <p>Protect product photos, designs and pictures with your name or logo, on one photo or many at once.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop photos here or click to choose</strong>
+      <small>JPG, PNG, WebP. Watermark many at once. Nothing is uploaded.</small>
+      <input type="file" accept="image/*" multiple>
+    </div>
+    <div id="work" hidden>
+      <div class="row" style="margin-top:0">
+        <div class="field"><label>Watermark</label>
+          <div class="seg" id="kind"><button type="button" class="on" data-v="text">Text</button><button type="button" data-v="logo">Logo</button></div>
+        </div>
+      </div>
+      <div class="row" id="textOpts">
+        <div class="field" style="flex:2"><label for="wtext">Text</label><input type="text" id="wtext" value="© Your Name"></div>
+        <div class="field"><label for="color">Colour</label><input type="color" id="color" value="#ffffff"></div>
+        <div class="field"><label for="font">Font</label>
+          <select id="font"><option value="700 {s}px Inter, Arial, sans-serif">Bold sans</option><option value="400 {s}px Inter, Arial, sans-serif">Regular sans</option><option value="italic 700 {s}px Georgia, serif">Serif italic</option><option value="400 {s}px 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif">Urdu Nastaliq</option></select>
+        </div>
+      </div>
+      <div class="row" id="logoOpts" hidden>
+        <div class="field"><label for="logo">Logo picture (PNG with transparent background works best)</label><input type="file" id="logo" accept="image/*"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="size">Size: <span id="szv">22</span>% of width</label><input type="range" id="size" min="4" max="80" value="22"></div>
+        <div class="field"><label for="op">Opacity: <span id="opv">70</span>%</label><input type="range" id="op" min="5" max="100" value="70"></div>
+        <div class="field"><label for="ang">Angle: <span id="angv">0</span>°</label><input type="range" id="ang" min="-90" max="90" value="0"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Position</label>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <div class="pos-grid" id="pos"></div>
+            <label class="check" for="tile"><input type="checkbox" id="tile"> Repeat across the photo</label>
+            <label class="check" for="shadow"><input type="checkbox" id="shadow" checked> Soft shadow (easier to read)</label>
+          </div>
+        </div>
+      </div>
+      <img id="prev" class="result-img checker" alt="Preview">
+      <p class="hint" id="pinfo" style="text-align:center"></p>
+      <div class="actions"><button class="btn" id="go">Download</button><button class="btn secondary" id="other">Choose other photos</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to add a watermark to a photo</h2>
+    <ol>
+      <li>Choose one or more photos.</li>
+      <li>Type your text (English or Urdu) or choose your logo. Set the size, opacity and position.</li>
+      <li>Click <b>Download</b>. With several photos you get one ZIP file.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Where should I put the watermark so nobody can crop it out?</summary><p>A corner watermark is easy to crop. Turn on "Repeat across the photo" with low opacity (20–35%) for product and design photos you want to protect.</p></details>
+    <details><summary>Can I add my shop's phone number?</summary><p>Yes. Type something like "Ali Fabrics · 0300-1234567". It works in Urdu too.</p></details>
+    <details><summary>Will all photos get the watermark in the same place?</summary><p>Yes. Size is set as a percentage of each photo's width, so it looks the same on big and small photos.</p></details>
+    <details><summary>Are my photos uploaded?</summary><p>No. The watermark is added in your browser.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let files = [], first, kind = 'text', logoImg = null, pos = 'br';
+const POS = ['tl', 'tc', 'tr', 'ml', 'mc', 'mr', 'bl', 'bc', 'br'];
+$('pos').innerHTML = POS.map(p => `<button type="button" data-p="${p}" aria-label="${p}"${p === pos ? ' class="on"' : ''}></button>`).join('');
+$('pos').onclick = e => { const b = e.target.closest('button'); if (!b) return; pos = b.dataset.p; [...$('pos').children].forEach(x => x.classList.toggle('on', x === b)); draw(); };
+$('kind').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; kind = b.dataset.v;
+  [...$('kind').children].forEach(x => x.classList.toggle('on', x === b));
+  $('textOpts').hidden = kind !== 'text'; $('logoOpts').hidden = kind !== 'logo'; draw();
+};
+$('logo').onchange = async () => { if ($('logo').files[0]) { logoImg = await loadImage($('logo').files[0]); draw(); } };
+for (const [id, out] of [['size', 'szv'], ['op', 'opv'], ['ang', 'angv']]) $(id).addEventListener('input', () => { $(out).textContent = $(id).value; draw(); });
+for (const id of ['wtext', 'color', 'font', 'tile', 'shadow']) $(id).addEventListener('input', draw);
+
+/* Makes the watermark as its own canvas, sized for an image of width W. */
+function mark(W) {
+  const target = W * $('size').value / 100;
+  if (kind === 'logo') {
+    if (!logoImg) return null;
+    return hqResize(logoImg, target, target * logoImg.naturalHeight / logoImg.naturalWidth);
+  }
+  const text = $('wtext').value.trim(); if (!text) return null;
+  const m = newCanvas(10, 10).getContext('2d');
+  m.font = $('font').value.replace('{s}', 100);
+  const fs = Math.max(6, 100 * target / Math.max(1, m.measureText(text).width));
+  const font = $('font').value.replace('{s}', fs.toFixed(1));
+  m.font = font;
+  const c = newCanvas(m.measureText(text).width + fs * 0.6, fs * 1.9), x = c.getContext('2d');
+  x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = $('color').value;
+  if (/^[^A-Za-z]*[\u0600-\u06FF]/.test(text)) x.direction = 'rtl';
+  if ($('shadow').checked) { x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = fs * 0.12; x.shadowOffsetY = fs * 0.04; }
+  x.fillText(text, c.width / 2, c.height / 2);
+  return c;
+}
+function compose(img) {
+  const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+  const out = toCanvas(img), x = out.getContext('2d'), m = mark(W);
+  if (!m) return out;
+  const ang = $('ang').value * Math.PI / 180;
+  x.globalAlpha = $('op').value / 100;
+  const stamp = (cx, cy) => { x.save(); x.translate(cx, cy); x.rotate(ang); x.drawImage(m, -m.width / 2, -m.height / 2); x.restore(); };
+  if ($('tile').checked) {
+    const su = m.width * 1.5, sv = m.height * 2.6, D = Math.hypot(W, H) / 2 + su, c = Math.cos(ang), s = Math.sin(ang);
+    let row = 0;
+    for (let v = -D; v <= D; v += sv, row++) for (let u = -D + (row % 2) * su / 2; u <= D; u += su) stamp(W / 2 + u * c - v * s, H / 2 + u * s + v * c);
+  } else {
+    const bw = Math.abs(m.width * Math.cos(ang)) + Math.abs(m.height * Math.sin(ang)), bh = Math.abs(m.width * Math.sin(ang)) + Math.abs(m.height * Math.cos(ang));
+    const mg = Math.min(W, H) * 0.03;
+    const cx = pos[1] === 'l' ? mg + bw / 2 : pos[1] === 'r' ? W - mg - bw / 2 : W / 2;
+    const cy = pos[0] === 't' ? mg + bh / 2 : pos[0] === 'b' ? H - mg - bh / 2 : H / 2;
+    stamp(cx, cy);
+  }
+  return out;
+}
+let pending = false;
+function draw() {
+  if (!first || pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    const s = Math.min(1, 1200 / Math.max(first.naturalWidth, first.naturalHeight));
+    const small = s < 1 ? hqResize(first, first.naturalWidth * s, first.naturalHeight * s) : first;
+    const c = compose(small);
+    $('prev').src = c.toDataURL('image/jpeg', 0.85);
+  });
+}
+setupDrop($('drop'), async fs => {
+  files = fs.filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  first = await loadImage(files[0]);
+  $('pinfo').textContent = files.length > 1 ? `Preview of the first photo. All ${files.length} photos get the same watermark.` : '';
+  $('drop').hidden = true; $('work').hidden = false; status.className = 'status';
+  draw();
+});
+$('other').onclick = () => { $('work').hidden = true; $('drop').hidden = false; first = null; };
+$('go').onclick = async () => {
+  if (kind === 'logo' && !logoImg) return setStatus(status, 'Choose a logo picture first.', 'warn');
+  setStatus(status, 'Adding watermark…', 'info');
+  const out = [];
+  for (const f of files) {
+    const c = compose(await loadImage(f)), type = typeOfFile(f);
+    out.push({ name: `${baseName(f.name)}-watermarked.${EXT[type]}`, blob: await exportCanvas(c, type, 0.92) });
+  }
+  if (out.length === 1) downloadBlob(out[0].blob, out[0].name); else await zipBlobs(out, 'watermarked-photos.zip');
+  setStatus(status, `Done! ${out.length} photo(s) watermarked.`, 'ok');
+};
+</script>
+</body>
+</html>
