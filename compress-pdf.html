@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress PDF Online Free – Reduce PDF Size | Toolnest</title>
+<meta name="description" content="Reduce the size of scanned PDFs for online forms and email. Choose low, medium or strong compression. Free, no upload.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="canonical" href="https://yourdomain.com/compress-pdf.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Compress PDF</h1>
+    <p>Shrink big scanned PDFs so they fit upload limits for admission forms, job portals and email.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="row" style="margin-top:0">
+      <div class="field">
+        <label for="level">Compression</label>
+        <select id="level">
+          <option value="low">Low – best quality</option>
+          <option value="medium" selected>Medium – recommended</option>
+          <option value="high">Strong – smallest file</option>
+        </select>
+      </div>
+    </div>
+    <div class="drop" id="drop" style="margin-top:16px">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>Best for scanned documents and image-heavy PDFs</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to compress a PDF</h2>
+    <ol>
+      <li>Choose the compression level. Medium suits most forms.</li>
+      <li>Choose your PDF. The smaller file downloads automatically.</li>
+      <li>If it is still too big, try <b>Strong</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How does it work?</summary><p>Each page is redrawn as an optimised image. This shrinks scanned PDFs a lot. Text in the new file cannot be selected or copied, so keep the original too.</p></details>
+    <details><summary>My file got bigger. Why?</summary><p>PDFs that are mostly typed text are already small. For those the tool keeps your original size and tells you.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+setupPdfJs();
+const LEVELS = { low: [2, 0.8], medium: [1.5, 0.6], high: [1.1, 0.45] };
+const status = document.getElementById('status');
+
+setupDrop(document.getElementById('drop'), async fs => {
+  const file = fs[0];
+  const [scale, quality] = LEVELS[document.getElementById('level').value];
+  try {
+    const src = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const out = await PDFLib.PDFDocument.create();
+    for (let i = 1; i <= src.numPages; i++) {
+      setStatus(status, `Compressing page ${i} of ${src.numPages}…`);
+      const page = await src.getPage(i);
+      const base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale });
+      const c = document.createElement('canvas');
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const jpg = await out.embedJpg(await (await canvasToBlob(c, 'image/jpeg', quality)).arrayBuffer());
+      out.addPage([base.width, base.height]).drawImage(jpg, { x: 0, y: 0, width: base.width, height: base.height });
+    }
+    const bytes = await out.save();
+    if (bytes.length >= file.size) {
+      setStatus(status, `This PDF is already well compressed (${fmtBytes(file.size)}). Try "Strong", or keep the original.`, 'warn');
+      return;
+    }
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(file.name) + '-compressed.pdf');
+    const saved = Math.round((1 - bytes.length / file.size) * 100);
+    setStatus(status, `Done! ${fmtBytes(file.size)} → ${fmtBytes(bytes.length)} (${saved}% smaller).`, 'ok');
+  } catch (err) { setStatus(status, 'Error: ' + err.message, 'err'); }
+});
+</script>
+</body>
+</html>

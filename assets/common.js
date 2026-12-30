@@ -5,6 +5,7 @@ const SITE_NAME = 'Toolnest';
 const TOOLS = [
   { href: 'image-to-pdf.html', ic: 'file-image', name: 'Image to PDF', cat: 'pdf', desc: 'Turn JPG, PNG or WebP photos into one neat PDF.' },
   { href: 'merge-pdf.html', ic: 'file-stack', name: 'Merge PDF', cat: 'pdf', desc: 'Bring several PDF files together in one file.' },
+  { href: 'compress-pdf.html', ic: 'file-down', name: 'Compress PDF', cat: 'pdf', desc: 'Make a PDF small enough for any upload form.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
