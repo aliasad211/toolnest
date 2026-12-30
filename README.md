@@ -51,8 +51,9 @@ so each page already has a canonical link and FAQ structured data for Google.
 
 ## Before going live
 
-- Replace `yourdomain.com` everywhere (canonical links in every page, `sitemap.xml`, `robots.txt`):
-  `grep -rl yourdomain.com --include=*.html --include=*.xml --include=*.txt . | xargs sed -i '' 's/yourdomain.com/YOUR-DOMAIN.com/g'`
+- The site is live on Vercel at https://toolnest-pk.vercel.app (each push to `main` deploys).
+  After buying a domain, replace that address everywhere (canonical links, `sitemap.xml`, `robots.txt`):
+  `grep -rl toolnest-pk.vercel.app --include=*.html --include=*.xml --include=*.txt . | xargs sed -i '' 's/toolnest-pk.vercel.app/YOUR-DOMAIN.com/g'`
 - Put your real email in `contact.html`.
 - To rename the site, change `SITE_NAME` and the logo in `assets/common.js`, and "Toolnest" in each page `<title>`.
 
