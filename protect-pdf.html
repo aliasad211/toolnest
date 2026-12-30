@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protect PDF with Password Online Free (AES-256) | Toolnest</title>
+<meta name="description" content="Lock a PDF with a password using strong AES-256 encryption. Optionally block printing, copying or editing. Your file never leaves your device.">
+<link rel="canonical" href="https://yourdomain.com/protect-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Protect PDF with Password", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Lock a PDF with a password using strong AES-256 encryption. Optionally block printing, copying or editing. Your file never leaves your device."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How strong is the protection?", "acceptedAnswer": {"@type": "Answer", "text": "Toolnest uses AES-256, the strongest encryption in the PDF standard, the same one Adobe Acrobat uses. A long password with letters, numbers and symbols is very hard to break."}}, {"@type": "Question", "name": "I forgot the password. Can you open my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The password is never sent to us, and nobody can remove AES-256 protection without it. Keep your original file or note the password somewhere safe."}}, {"@type": "Question", "name": "Will the locked PDF open on phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chrome, Edge, Adobe Reader, Apple Preview and phone PDF apps all open AES-256 PDFs after you type the password."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Encryption happens inside your browser, so the PDF and the password stay on your device."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Protect PDF with Password</h1>
+    <p>Lock bank statements, CNIC copies, results or contracts so only people with the password can open them.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. It is locked on your device, never uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="row">
+        <div class="field"><label for="pw">Password to open the PDF</label><input type="text" id="pw" autocomplete="new-password" placeholder="At least 4 characters"></div>
+        <div class="field"><label for="pw2">Type it again</label><input type="text" id="pw2" autocomplete="new-password"></div>
+      </div>
+      <div class="row">
+        <label class="check" for="show"><input type="checkbox" id="show" checked> Show the password while typing</label>
+      </div>
+      <details style="margin-top:14px"><summary><b>More options: limit printing, copying and editing</b></summary>
+        <div class="row">
+          <label class="check" for="pPrint"><input type="checkbox" id="pPrint" checked> Allow printing</label>
+          <label class="check" for="pCopy"><input type="checkbox" id="pCopy" checked> Allow copying text</label>
+          <label class="check" for="pModify"><input type="checkbox" id="pModify" checked> Allow editing</label>
+          <label class="check" for="pAnnot"><input type="checkbox" id="pAnnot" checked> Allow comments and form filling</label>
+        </div>
+        <div class="row">
+          <div class="field"><label for="owner">Owner password, to change these limits later (optional)</label><input type="text" id="owner" autocomplete="new-password" placeholder="Leave empty for a random one"></div>
+        </div>
+        <p class="hint">Most PDF readers respect these limits, but some apps ignore them. The open password itself cannot be skipped.</p>
+      </details>
+      <div class="actions"><button class="btn" id="go">Protect &amp; download</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to password-protect a PDF</h2>
+    <ol>
+      <li>Choose your PDF.</li>
+      <li>Type a password twice. Write it down: it cannot be recovered.</li>
+      <li>Click <b>Protect &amp; download</b>. The new PDF will ask for the password when it opens.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How strong is the protection?</summary><p>Toolnest uses AES-256, the strongest encryption in the PDF standard, the same one Adobe Acrobat uses. A long password with letters, numbers and symbols is very hard to break.</p></details>
+    <details><summary>I forgot the password. Can you open my PDF?</summary><p>No. The password is never sent to us, and nobody can remove AES-256 protection without it. Keep your original file or note the password somewhere safe.</p></details>
+    <details><summary>Will the locked PDF open on phones?</summary><p>Yes. Chrome, Edge, Adobe Reader, Apple Preview and phone PDF apps all open AES-256 PDFs after you type the password.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. Encryption happens inside your browser, so the PDF and the password stay on your device.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pdf-encrypt.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file;
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    const d = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+    $('info').textContent = `${file.name}: ${d.getPageCount()} page(s), ${fmtBytes(file.size)}`;
+    $('opts').hidden = false; status.className = 'status'; $('pw').focus();
+  } catch (err) {
+    if (/encrypt/i.test(err.message)) setStatus(status, 'This PDF is already protected. Open it with its password and save a normal copy first.', 'err');
+    else setStatus(status, 'Could not open this PDF: ' + err.message, 'err');
+  }
+});
+$('show').onchange = () => { for (const id of ['pw', 'pw2', 'owner']) $(id).type = $('show').checked ? 'text' : 'password'; };
+
+$('go').onclick = async () => {
+  const pw = $('pw').value;
+  if (pw.length < 4) return setStatus(status, 'Please use a password of at least 4 characters.', 'err');
+  if (pw !== $('pw2').value) return setStatus(status, 'The two passwords are not the same.', 'err');
+  try {
+    $('go').disabled = true;
+    setStatus(status, 'Encrypting…', 'info');
+    const out = await encryptPdf(await file.arrayBuffer(), {
+      userPassword: pw, ownerPassword: $('owner').value,
+      perms: { print: $('pPrint').checked, copy: $('pCopy').checked, modify: $('pModify').checked, annotate: $('pAnnot').checked },
+    });
+    downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-protected.pdf');
+    setStatus(status, 'Done! Your PDF is locked with AES-256. Keep the password safe: it cannot be recovered.', 'ok');
+  } catch (err) { setStatus(status, 'Could not protect this PDF: ' + err.message, 'err'); }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>
