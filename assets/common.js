@@ -9,6 +9,7 @@ const TOOLS = [
   { href: 'pdf-to-image.html', ic: 'images', name: 'PDF to JPG / PNG', cat: 'pdf', desc: 'Save every PDF page as a sharp image.' },
   { href: 'split-pdf.html', ic: 'scissors', name: 'Split / Remove PDF Pages', cat: 'pdf', desc: 'Extract pages, remove pages or split every page.' },
   { href: 'rotate-pdf.html', ic: 'rotate-cw', name: 'Rotate PDF', cat: 'pdf', desc: 'Fix pages that came out sideways.' },
+  { href: 'pdf-watermark.html', ic: 'stamp', name: 'Add Watermark to PDF', cat: 'pdf', desc: 'Stamp text or a logo on every page, in English or Urdu.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
