@@ -20,6 +20,7 @@ const TOOLS = [
   { href: 'background-remover.html', ic: 'eraser', name: 'Background Remover', cat: 'image', desc: 'Remove the background and get a clean, transparent PNG.' },
   { href: 'image-to-text.html', ic: 'scan-text', name: 'Image to Text (OCR) Urdu', cat: 'image', desc: 'Read Urdu and English text from a photo or scanned PDF.' },
   { href: 'jpg-to-png.html', ic: 'arrow-right-left', name: 'JPG to PNG', cat: 'image', desc: 'Convert JPG photos to PNG, one or many at once.' },
+  { href: 'png-to-jpg.html', ic: 'arrow-left-right', name: 'PNG to JPG', cat: 'image', desc: 'Convert PNG to smaller JPG files with a clean background.' },
 ];
 /* Category names, used the same way everywhere: tabs, headings, cards, footer. */
 const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', study: 'Study Tools' };
