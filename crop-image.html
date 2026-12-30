@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Image Online Free: Square, 16:9, Custom | Toolnest</title>
+<meta name="description" content="Crop photos online with a free or fixed shape: square, 4:3, 16:9, passport 35×45 and more. Rotate and flip too. Works on phones. No upload, no sign-up.">
+<link rel="canonical" href="https://yourdomain.com/crop-image.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crop Image", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crop photos online with a free or fixed shape: square, 4:3, 16:9, passport 35×45 and more. Rotate and flip too. Works on phones. No upload, no sign-up."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does cropping reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. The part you keep stays at full resolution. Only the edges you cut away are removed."}}, {"@type": "Question", "name": "How do I crop a photo for a passport or CNIC form?", "acceptedAnswer": {"@type": "Answer", "text": "Pick the \"Passport 35:45\" shape and place the box around the head and shoulders. For automatic sizing and a white background, use the Passport Photo Maker."}}, {"@type": "Question", "name": "Can I crop on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drag the box and the corners with your finger."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cropping happens in your browser."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Crop Image</h1>
+    <p>Cut out just the part you need: a face from a group photo, a paragraph from a screenshot, or a square for your profile.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop an image here or click to choose</strong>
+      <small>JPG, PNG, WebP. Nothing is uploaded.</small>
+      <input type="file" accept="image/*">
+    </div>
+    <div id="editor" hidden>
+      <div class="row" style="margin-top:0">
+        <div class="field" style="flex:3"><label>Shape</label>
+          <div class="seg" id="ratios">
+            <button type="button" class="on" data-r="0">Free</button>
+            <button type="button" data-r="1">Square 1:1</button>
+            <button type="button" data-r="0.7778">Passport 35:45</button>
+            <button type="button" data-r="1.3333">4:3</button>
+            <button type="button" data-r="0.75">3:4</button>
+            <button type="button" data-r="1.7778">16:9</button>
+            <button type="button" data-r="0.5625">9:16</button>
+            <button type="button" data-r="1.5">3:2</button>
+            <button type="button" data-r="orig">Original</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn small secondary" id="rotL" type="button">⟲ Rotate left</button>
+        <button class="btn small secondary" id="rotR" type="button">⟳ Rotate right</button>
+        <button class="btn small secondary" id="flip" type="button">⇋ Flip</button>
+        <button class="btn small secondary" id="reset" type="button">Reset box</button>
+      </div>
+      <div id="stage"></div>
+      <p class="hint" id="size" style="text-align:center"></p>
+      <div class="row">
+        <div class="field"><label for="ow">Exact output width in px (optional)</label><input type="number" id="ow" min="1" placeholder="Same as box"></div>
+        <div class="field"><label for="fmt">Save as</label>
+          <select id="fmt"><option value="same">Same as original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+        </div>
+      </div>
+      <div class="actions"><button class="btn" id="go">Crop &amp; download</button><button class="btn secondary" id="other">Choose another image</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to crop an image</h2>
+    <ol>
+      <li>Choose a photo.</li>
+      <li>Pick a shape, or keep <b>Free</b>. Drag the box to move it and drag the corners to resize it.</li>
+      <li>Click <b>Crop &amp; download</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does cropping reduce quality?</summary><p>No. The part you keep stays at full resolution. Only the edges you cut away are removed.</p></details>
+    <details><summary>How do I crop a photo for a passport or CNIC form?</summary><p>Pick the "Passport 35:45" shape and place the box around the head and shoulders. For automatic sizing and a white background, use the Passport Photo Maker.</p></details>
+    <details><summary>Can I crop on my phone?</summary><p>Yes. Drag the box and the corners with your finger.</p></details>
+    <details><summary>Is my photo uploaded?</summary><p>No. Cropping happens in your browser.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/imgkit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, src, ratio = '0';
+const box = new CropBox($('stage'), r => { $('size').textContent = `Selected area: ${r.w} × ${r.h} px`; });
+
+function aspectValue() { return ratio === 'orig' ? src.width / src.height : +ratio; }
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    src = toCanvas(await loadImage(file));
+    $('drop').hidden = true; $('editor').hidden = false; status.className = 'status';
+    box.load(src); box.setAspect(aspectValue());
+  } catch (err) { setStatus(status, err.message, 'err'); }
+});
+$('ratios').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  ratio = b.dataset.r;
+  [...$('ratios').children].forEach(x => x.classList.toggle('on', x === b));
+  box.setAspect(aspectValue());
+};
+function transform(rot, flip) {
+  const c = rot ? newCanvas(src.height, src.width) : newCanvas(src.width, src.height), x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2);
+  if (rot) x.rotate(rot * Math.PI / 2);
+  if (flip) x.scale(-1, 1);
+  x.drawImage(src, -src.width / 2, -src.height / 2);
+  src = c; box.load(src); box.setAspect(aspectValue());
+}
+$('rotL').onclick = () => transform(-1, false);
+$('rotR').onclick = () => transform(1, false);
+$('flip').onclick = () => transform(0, true);
+$('reset').onclick = () => box.reset();
+$('other').onclick = () => { $('editor').hidden = true; $('drop').hidden = false; status.className = 'status'; };
+$('go').onclick = async () => {
+  const r = box.get();
+  let c = newCanvas(r.w, r.h);
+  c.getContext('2d').drawImage(src, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  const ow = +$('ow').value;
+  if (ow > 0 && ow !== r.w) c = hqResize(c, ow, Math.round(ow * r.h / r.w));
+  const type = $('fmt').value === 'same' ? typeOfFile(file) : $('fmt').value;
+  const blob = await exportCanvas(c, type, 0.92);
+  downloadBlob(blob, `${baseName(file.name)}-cropped.${EXT[type]}`);
+  setStatus(status, `Done! Cropped to ${c.width} × ${c.height} px (${fmtBytes(blob.size)}).`, 'ok');
+};
+</script>
+</body>
+</html>
