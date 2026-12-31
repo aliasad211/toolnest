@@ -1,0 +1,2 @@
+qpdf 12.2.0 (https://github.com/qpdf/qpdf) is licensed under the Apache License 2.0.
+This WebAssembly build comes from the npm package @neslinesli93/qpdf-wasm 0.3.1 (ISC, see LICENSE-qpdf-wasm.txt).
