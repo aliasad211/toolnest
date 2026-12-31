@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop PDF Online Free: Trim PDF Margins | Toolnest</title>
+<meta name="description" content="Crop PDF pages: drag a box to cut away white margins, headers or scanner edges, on every page or only some. Free, private, and the file never leaves your device.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/crop-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crop PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crop PDF pages: drag a box to cut away white margins, headers or scanner edges, on every page or only some. Free, private, and the file never leaves your device."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does cropping lower the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Toolnest changes the visible area of each page. Text stays sharp and selectable, and images are not compressed again."}}, {"@type": "Question", "name": "My pages have different sizes. Will it work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The box is applied as a share of each page, for example \"10% from the left\", so it fits pages of any size."}}, {"@type": "Question", "name": "Is the cut part deleted?", "acceptedAnswer": {"@type": "Answer", "text": "It is hidden, not erased. PDF editors can restore it. To truly remove private details, use Edit PDF and cover them with White-out before sharing."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cropping happens in your browser and the PDF stays on your device."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Crop PDF</h1>
+    <p>Cut away wide white margins, scanner edges or parts you do not need. Drag the box, then crop every page or only some.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. It is cropped on your device, never uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="pe-nav" style="margin-top:12px">
+        <button type="button" class="pe-btn" id="prev" aria-label="Previous page"></button>
+        <span id="num" aria-live="polite"></span>
+        <button type="button" class="pe-btn" id="next" aria-label="Next page"></button>
+      </div>
+      <div id="stage"></div>
+      <p class="hint" id="size"></p>
+      <div class="row">
+        <div class="field"><label for="apply">Crop which pages</label>
+          <select id="apply"><option value="all">All pages</option><option value="this">Only the page shown</option><option value="custom">Choose pages…</option></select>
+        </div>
+        <div class="field" id="rangeField" hidden><label for="ranges">Pages</label><input type="text" id="ranges" placeholder="e.g. 1-3, 5"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="go">Crop &amp; download</button>
+        <button class="btn secondary" id="reset">Reset box</button>
+      </div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to crop a PDF</h2>
+    <ol>
+      <li>Choose your PDF. The first page appears with a crop box.</li>
+      <li>Drag the corners and edges of the box around the part you want to keep.</li>
+      <li>Choose all pages or only some, then click <b>Crop &amp; download</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does cropping lower the quality?</summary><p>No. Toolnest changes the visible area of each page. Text stays sharp and selectable, and images are not compressed again.</p></details>
+    <details><summary>My pages have different sizes. Will it work?</summary><p>Yes. The box is applied as a share of each page, for example "10% from the left", so it fits pages of any size.</p></details>
+    <details><summary>Is the cut part deleted?</summary><p>It is hidden, not erased. PDF editors can restore it. To truly remove private details, use Edit PDF and cover them with White-out before sharing.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. Cropping happens in your browser and the PDF stays on your device.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/imgkit.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, bytes, pdf, page = 0, frac = null, pageSize = null;
+$('prev').innerHTML = svgIcon('chevron-left', 18); $('next').innerHTML = svgIcon('chevron-right', 18);
+const box = new CropBox($('stage'), r => {
+  if (!box.imgW) return;
+  frac = { x: r.x / box.imgW, y: r.y / box.imgH, w: r.w / box.imgW, h: r.h / box.imgH };
+  if (pageSize) $('size').textContent = `Kept area: ${Math.round(frac.w * pageSize.w / 72 * 25.4)} × ${Math.round(frac.h * pageSize.h / 72 * 25.4)} mm (page is ${Math.round(pageSize.w / 72 * 25.4)} × ${Math.round(pageSize.h / 72 * 25.4)} mm)`;
+});
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+    await PDFLib.PDFDocument.load(bytes.slice(0));
+    pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+    $('info').textContent = `${file.name}: ${pdf.numPages} page(s)`;
+    $('opts').hidden = false; status.className = 'status';
+    frac = null; await show(0);
+  } catch (err) {
+    setStatus(status, /encrypt|password/i.test(err.message) ? 'This PDF is password protected or restricted. Unlock it first with the Unlock PDF tool.' : 'Could not open this PDF: ' + err.message, 'err');
+  }
+});
+
+async function show(i) {
+  page = i;
+  const p = await pdf.getPage(i + 1), v = p.getViewport({ scale: 1 });
+  pageSize = { w: v.width, h: v.height };
+  const vp = p.getViewport({ scale: Math.min(2, 1400 / Math.max(v.width, v.height)) });
+  const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+  const keep = frac;
+  box.show(c);
+  if (keep) box.set({ x: keep.x * box.imgW, y: keep.y * box.imgH, w: keep.w * box.imgW, h: keep.h * box.imgH });
+  else { const m = 0.06; box.set({ x: box.imgW * m, y: box.imgH * m, w: box.imgW * (1 - 2 * m), h: box.imgH * (1 - 2 * m) }); }
+  $('num').textContent = `Page ${i + 1} of ${pdf.numPages}`;
+  $('prev').disabled = i === 0; $('next').disabled = i === pdf.numPages - 1;
+}
+$('prev').onclick = () => page > 0 && show(page - 1);
+$('next').onclick = () => page < pdf.numPages - 1 && show(page + 1);
+$('reset').onclick = () => { frac = null; show(page); };
+$('apply').onchange = () => { $('rangeField').hidden = $('apply').value !== 'custom'; };
+
+/* Visual (what the reader shows) to PDF coordinates, for pages with /Rotate. */
+function mapper(pg) {
+  const b = pg.getCropBox(), r = ((pg.getRotation().angle % 360) + 360) % 360;
+  const vw = r % 180 ? b.height : b.width, vh = r % 180 ? b.width : b.height;
+  const to = (vx, vy) => r === 90 ? [b.x + b.width - vy, b.y + vx] : r === 180 ? [b.x + b.width - vx, b.y + b.height - vy] : r === 270 ? [b.x + vy, b.y + b.height - vx] : [b.x + vx, b.y + vy];
+  return { vw, vh, to };
+}
+
+$('go').onclick = async () => {
+  try {
+    if (!frac) throw new Error('Draw the crop box first.');
+    $('go').disabled = true;
+    const doc = await PDFLib.PDFDocument.load(bytes.slice(0));
+    const total = doc.getPageCount(), mode = $('apply').value;
+    const idx = mode === 'all' ? [...Array(total).keys()] : mode === 'this' ? [page] : parseRanges($('ranges').value, total);
+    if (!idx.length) throw new Error('Type the pages to crop, for example 1-3, 5.');
+    for (const i of idx) {
+      const pg = doc.getPage(i), m = mapper(pg);
+      const [x1, y1] = m.to(frac.x * m.vw, m.vh * (1 - frac.y - frac.h));
+      const [x2, y2] = m.to((frac.x + frac.w) * m.vw, m.vh * (1 - frac.y));
+      const x = Math.min(x1, x2), y = Math.min(y1, y2), w = Math.abs(x2 - x1), h = Math.abs(y2 - y1);
+      pg.setMediaBox(x, y, w, h); pg.setCropBox(x, y, w, h);
+      pg.setTrimBox(x, y, w, h); pg.setBleedBox(x, y, w, h); pg.setArtBox(x, y, w, h);
+    }
+    const out = await doc.save();
+    downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-cropped.pdf');
+    setStatus(status, `Done! ${idx.length} page(s) cropped.`, 'ok');
+  } catch (err) { setStatus(status, err.message, 'err'); }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>
