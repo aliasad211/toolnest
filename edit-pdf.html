@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit PDF Online Free: Add Text, Images, Fill Forms | Toolnest</title>
+<meta name="description" content="Add text, images, ticks and dates to a PDF, white out mistakes and fill in PDF forms. Urdu text works too. Free, no signup, and your file never leaves your device.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/edit-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Edit PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Add text, images, ticks and dates to a PDF, white out mistakes and fill in PDF forms. Urdu text works too. Free, no signup, and your file never leaves your device."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I change the text that is already in the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Cover the old words with White-out, then add new text on top. On paper-like forms this looks clean and is the fastest way to fix a mistake."}}, {"@type": "Question", "name": "Can I write in Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type Urdu in a text box as normal. It is added to the PDF as a sharp picture of the text, so it looks the same in every PDF reader."}}, {"@type": "Question", "name": "How do I fill a PDF form?", "acceptedAnswer": {"@type": "Answer", "text": "If the PDF has real form fields, Toolnest lists them above the page so you can type in each one. For scanned forms, use Add text and Tick to write on the lines and boxes."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Editing happens in your browser. Your PDF never leaves your device."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Edit PDF</h1>
+    <p>Type on any PDF: fill in forms, add text or a photo, tick boxes and cover mistakes. Works for English and Urdu.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. It is edited on your device, never uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="work" hidden>
+      <p id="info"></p>
+      <div class="pe-tools">
+        <button type="button" class="btn small" id="tText">Add text</button>
+        <label class="btn secondary small" for="tImg">Add image<input type="file" id="tImg" accept="image/*" hidden></label>
+        <button type="button" class="btn secondary small" id="tWhite">White-out</button>
+        <button type="button" class="btn secondary small" id="tCheck">✓ Tick</button>
+        <button type="button" class="btn secondary small" id="tCross">✗ Cross</button>
+        <button type="button" class="btn secondary small" id="tDate">Date</button>
+      </div>
+      <div class="pe-props" id="props" hidden>
+        <span id="pText"><label>Size <input type="number" id="pSize" min="5" max="144" step="1"></label>
+        <label><input type="checkbox" id="pBold"> Bold</label></span>
+        <label>Colour <input type="color" id="pColor"></label>
+      </div>
+      <details id="formBox" hidden style="margin-top:14px"><summary><b>This PDF has form fields: fill them here</b></summary>
+        <div id="fields" class="row"></div>
+        <p class="hint">Form fields accept English letters and numbers. For Urdu, use <b>Add text</b> instead.</p>
+      </details>
+      <p class="hint">Click a tool, then drag the item into place. Click text to type. Pull the round handle to resize. Use the arrows to edit other pages.</p>
+      <div id="pe"></div>
+      <div class="actions"><button class="btn" id="go">Save &amp; download</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to edit a PDF</h2>
+    <ol>
+      <li>Choose your PDF.</li>
+      <li>Click <b>Add text</b>, <b>Add image</b>, <b>White-out</b>, <b>Tick</b> or <b>Date</b>. The item appears on the page.</li>
+      <li>Drag it into place, type your text and change its size or colour.</li>
+      <li>Click <b>Save &amp; download</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Can I change the text that is already in the PDF?</summary><p>Not directly. Cover the old words with <b>White-out</b>, then add new text on top. On paper-like forms this looks clean and is the fastest way to fix a mistake.</p></details>
+    <details><summary>Can I write in Urdu?</summary><p>Yes. Type Urdu in a text box as normal. It is added to the PDF as a sharp picture of the text, so it looks the same in every PDF reader.</p></details>
+    <details><summary>How do I fill a PDF form?</summary><p>If the PDF has real form fields, Toolnest lists them above the page so you can type in each one. For scanned forms, use <b>Add text</b> and <b>Tick</b> to write on the lines and boxes.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. Editing happens in your browser. Your PDF never leaves your device.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pdfedit.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, bytes, fieldInputs = [];
+const ed = new PdfPageEditor($('pe'), { onSelect: showProps });
+let colour = '#111111';
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+    const doc = await PDFLib.PDFDocument.load(bytes.slice(0));
+    $('work').hidden = false;
+    await ed.load(bytes);
+    $('info').textContent = `${file.name}: ${ed.count} page(s)`;
+    status.className = 'status';
+    readFields(doc);
+  } catch (err) {
+    setStatus(status, /encrypt/i.test(err.message) ? 'This PDF is password protected or restricted. Unlock it first with the Unlock PDF tool.' : 'Could not open this PDF: ' + err.message, 'err');
+  }
+});
+
+/* Real PDF form fields get a simple input each. */
+function readFields(doc) {
+  fieldInputs = [];
+  let fields = [];
+  try { fields = doc.getForm().getFields(); } catch {}
+  const html = [];
+  fields.forEach((f, i) => {
+    const name = escapeHtml(f.getName()), id = 'f' + i;
+    if (f instanceof PDFLib.PDFTextField) { html.push(`<div class="field"><label for="${id}">${name}</label><input type="text" id="${id}" value="${escapeHtml(f.getText() || '')}"></div>`); fieldInputs.push({ name: f.getName(), kind: 'text', id }); }
+    else if (f instanceof PDFLib.PDFCheckBox) { html.push(`<label class="check" for="${id}"><input type="checkbox" id="${id}" ${f.isChecked() ? 'checked' : ''}> ${name}</label>`); fieldInputs.push({ name: f.getName(), kind: 'check', id }); }
+    else if (f instanceof PDFLib.PDFDropdown || f instanceof PDFLib.PDFRadioGroup) {
+      const opts = f.getOptions(), sel = f instanceof PDFLib.PDFDropdown ? (f.getSelected()[0] || '') : (f.getSelected() || '');
+      html.push(`<div class="field"><label for="${id}">${name}</label><select id="${id}"><option value=""></option>${opts.map(o => `<option ${o === sel ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select></div>`);
+      fieldInputs.push({ name: f.getName(), kind: f instanceof PDFLib.PDFDropdown ? 'drop' : 'radio', id });
+    }
+  });
+  $('fields').innerHTML = html.join('');
+  $('formBox').hidden = !fieldInputs.length;
+  $('formBox').open = fieldInputs.length > 0 && fieldInputs.length <= 12;
+}
+
+function markPng(kind, color) {
+  const c = document.createElement('canvas'); c.width = c.height = 120;
+  const x = c.getContext('2d'); x.strokeStyle = color; x.lineWidth = 14; x.lineCap = x.lineJoin = 'round';
+  x.beginPath();
+  if (kind === 'check') { x.moveTo(18, 64); x.lineTo(48, 94); x.lineTo(104, 26); }
+  else { x.moveTo(24, 24); x.lineTo(96, 96); x.moveTo(96, 24); x.lineTo(24, 96); }
+  x.stroke();
+  return c.toDataURL('image/png');
+}
+
+$('tText').onclick = () => ed.add({ type: 'text', text: 'Type here', size: 12, color: colour });
+$('tDate').onclick = () => ed.add({ type: 'text', text: new Date().toLocaleDateString('en-GB'), size: 12, color: colour });
+$('tWhite').onclick = () => ed.add({ type: 'rect', w: 120, h: 18, color: '#ffffff' });
+$('tCheck').onclick = () => ed.add({ type: 'image', mark: 'check', src: markPng('check', colour), keepRatio: true, w: 16, h: 16 });
+$('tCross').onclick = () => ed.add({ type: 'image', mark: 'cross', src: markPng('cross', colour), keepRatio: true, w: 16, h: 16 });
+$('tImg').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const img = await loadImage(f), s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const w = Math.min(200, ed.vw * 0.5);
+    ed.add({ type: 'image', src: c.toDataURL('image/png'), keepRatio: true, w, h: w * c.height / c.width });
+  } catch (err) { setStatus(status, err.message, 'err'); }
+};
+
+function showProps(it) {
+  const show = it && (it.type === 'text' || it.type === 'rect' || it.mark);
+  $('props').hidden = !show;
+  if (!show) return;
+  $('pText').hidden = it.type !== 'text';
+  $('pColor').value = it.color || colour;
+  if (it.type === 'text') { $('pSize').value = it.size; $('pBold').checked = !!it.bold; }
+}
+$('pSize').oninput = () => ed.sel && ed.update(ed.sel, { size: Math.min(144, Math.max(5, +$('pSize').value || 12)) });
+$('pBold').onchange = () => ed.sel && ed.update(ed.sel, { bold: $('pBold').checked });
+$('pColor').oninput = () => {
+  const it = ed.sel; if (!it) return;
+  const c = $('pColor').value;
+  if (it.type !== 'rect') colour = c;
+  if (it.mark) { it.color = c; ed.update(it, { src: markPng(it.mark, c) }); ed.draw(); ed.select(it); }
+  else ed.update(it, { color: c });
+};
+
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  try {
+    setStatus(status, 'Saving…', 'info');
+    const doc = await PDFLib.PDFDocument.load(bytes.slice(0));
+    const skipped = [];
+    if (fieldInputs.length) {
+      const form = doc.getForm();
+      for (const fi of fieldInputs) {
+        const el = $(fi.id), f = form.getField(fi.name);
+        if (fi.kind === 'text') { if (winAnsiOk(el.value)) f.setText(el.value); else skipped.push(fi.name); }
+        if (fi.kind === 'check') el.checked ? f.check() : f.uncheck();
+        if ((fi.kind === 'drop' || fi.kind === 'radio') && el.value) f.select(el.value);
+      }
+    }
+    await ed.apply(doc);
+    const out = await doc.save();
+    downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-edited.pdf');
+    setStatus(status, skipped.length ? `Saved. These form fields were left empty because they contain letters the form font cannot show (use Add text for Urdu): ${skipped.join(', ')}` : 'Done! Your edited PDF has been downloaded.', skipped.length ? 'warn' : 'ok');
+  } catch (err) { setStatus(status, 'Could not save this PDF: ' + err.message, 'err'); }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>

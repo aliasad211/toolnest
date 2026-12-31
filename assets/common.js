@@ -6,6 +6,7 @@ const TOOLS = [
   { href: 'image-to-pdf.html', ic: 'file-image', name: 'Image to PDF', cat: 'pdf', desc: 'Turn JPG, PNG or WebP photos into one neat PDF.' },
   { href: 'merge-pdf.html', ic: 'file-stack', name: 'Merge PDF', cat: 'pdf', desc: 'Bring several PDF files together in one file.' },
   { href: 'compress-pdf.html', ic: 'file-down', name: 'Compress PDF', cat: 'pdf', desc: 'Make a PDF small enough for any upload form.' },
+  { href: 'edit-pdf.html', ic: 'file-pen-line', name: 'Edit PDF', cat: 'pdf', desc: 'Add text, images and ticks, white out mistakes and fill forms.' },
   { href: 'pdf-to-image.html', ic: 'images', name: 'PDF to JPG / PNG', cat: 'pdf', desc: 'Save every PDF page as a sharp image.' },
   { href: 'split-pdf.html', ic: 'scissors', name: 'Split / Remove PDF Pages', cat: 'pdf', desc: 'Extract pages, remove pages or split every page.' },
   { href: 'rotate-pdf.html', ic: 'rotate-cw', name: 'Rotate PDF', cat: 'pdf', desc: 'Fix pages that came out sideways.' },
@@ -29,6 +30,7 @@ const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', s
 
 /* Icons: Lucide (lucide.dev, ISC licence), inner SVG markup. */
 const ICONS = {
+  'file-pen-line': '<path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/> <path d="M14.487 7.858A1 1 0 0 1 14 7V2"/> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/> <path d="M8 18h1"/>',
   'chevron-left': '<path d="m15 18-6-6 6-6"/>',
   'move': '<path d="M12 2v20"/> <path d="m15 19-3 3-3-3"/> <path d="m19 9 3 3-3 3"/> <path d="M2 12h20"/> <path d="m5 9-3 3 3 3"/> <path d="m9 5 3-3 3 3"/>',
   'trash-2': '<path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
