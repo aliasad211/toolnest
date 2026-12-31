@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign PDF Online Free: Draw or Type Signature | Toolnest</title>
+<meta name="description" content="Add your signature to a PDF: draw it, type it or upload a photo of it, then place it anywhere. Add the date too. Free, no signup, and the file never leaves your device.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/sign-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sign PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Add your signature to a PDF: draw it, type it or upload a photo of it, then place it anywhere. Add the date too. Free, no signup, and the file never leaves your device."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this signature legally valid?", "acceptedAnswer": {"@type": "Answer", "text": "It is an electronic signature: a picture of your signature on the document. Most offices, schools and companies accept it for forms and letters. Some legal or government documents need a certified digital signature, so check with the receiver if you are not sure."}}, {"@type": "Question", "name": "Can I sign on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Draw your signature with your finger, then place it on the page. It works in Chrome and Safari on Android and iPhone."}}, {"@type": "Question", "name": "How do I sign several pages?", "acceptedAnswer": {"@type": "Answer", "text": "Use the arrows above the page to go to another page and click Add signature again. Every signature you place is saved in the PDF."}}, {"@type": "Question", "name": "Is my signature saved anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your signature and your PDF stay in your browser. Nothing is uploaded or stored, and it is gone when you close the page."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Sign PDF</h1>
+    <p>Draw, type or upload your signature and place it on any page of your PDF. Perfect for forms, applications and agreements.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. It is signed on your device, never uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="work" hidden>
+      <p id="info"></p>
+      <div class="field" style="margin-top:6px"><label>1. Make your signature</label>
+        <div class="seg" id="mode"><button type="button" class="on" data-v="draw">Draw</button><button type="button" data-v="type">Type</button><button type="button" data-v="upload">Upload a photo</button></div>
+      </div>
+      <div id="m-draw" style="margin-top:12px">
+        <canvas class="sig-pad" id="pad" aria-label="Signature pad: draw your signature here"></canvas>
+        <div class="row" style="margin-top:10px">
+          <div class="seg" id="ink"><button type="button" class="on" data-v="#111111">Black</button><button type="button" data-v="#1b3a8c">Blue</button></div>
+          <button type="button" class="btn secondary small" id="clearPad">Clear</button>
+        </div>
+      </div>
+      <div id="m-type" hidden style="margin-top:12px">
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" maxlength="40" placeholder="e.g. Ali Asad"></div>
+        <div class="sig-type" id="styles"></div>
+      </div>
+      <div id="m-upload" hidden style="margin-top:12px">
+        <div class="field"><label for="sigFile">Photo or scan of your signature on white paper</label><input type="file" id="sigFile" accept="image/*"></div>
+        <label class="check" for="clean" style="margin-top:10px"><input type="checkbox" id="clean" checked> Remove the white paper background</label>
+      </div>
+      <div class="field" style="margin-top:18px"><label>2. Place it on the page</label></div>
+      <div class="pe-tools">
+        <button type="button" class="btn" id="place">Add signature</button>
+        <button type="button" class="btn secondary small" id="addDate">Add date</button>
+        <button type="button" class="btn secondary small" id="addText">Add text</button>
+      </div>
+      <div class="pe-props" id="props" hidden>
+        <label>Size <input type="number" id="pSize" min="5" max="144" step="1"></label>
+        <label>Colour <input type="color" id="pColor"></label>
+      </div>
+      <p class="hint">Drag to move. Pull the round handle to resize. Use the arrows to sign other pages.</p>
+      <div id="pe"></div>
+      <div class="actions"><button class="btn" id="go">Download signed PDF</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to sign a PDF</h2>
+    <ol>
+      <li>Choose your PDF.</li>
+      <li>Draw your signature with a finger or mouse, type your name, or upload a photo of your signature.</li>
+      <li>Click <b>Add signature</b>, drag it into place and resize it. Add the date if needed.</li>
+      <li>Click <b>Download signed PDF</b>.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is this signature legally valid?</summary><p>It is an electronic signature: a picture of your signature on the document. Most offices, schools and companies accept it for forms and letters. Some legal or government documents need a certified digital signature, so check with the receiver if you are not sure.</p></details>
+    <details><summary>Can I sign on my phone?</summary><p>Yes. Draw your signature with your finger, then place it on the page. It works in Chrome and Safari on Android and iPhone.</p></details>
+    <details><summary>How do I sign several pages?</summary><p>Use the arrows above the page to go to another page and click <b>Add signature</b> again. Every signature you place is saved in the PDF.</p></details>
+    <details><summary>Is my signature saved anywhere?</summary><p>No. Your signature and your PDF stay in your browser. Nothing is uploaded or stored, and it is gone when you close the page.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pdfedit.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, bytes, mode = 'draw', ink = '#111111', styleIdx = 0;
+const ed = new PdfPageEditor($('pe'), { onSelect: showProps });
+const FONTS = [['Dancing Script', 'assets/fonts/dancing-script-latin.woff2', 600], ['Great Vibes', 'assets/fonts/great-vibes-latin.woff2', 400]];
+FONTS.forEach(([name, url, weight]) => { const f = new FontFace(name, `url(${url})`, { weight: String(weight) }); f.load().then(x => document.fonts.add(x)).catch(() => {}); });
+const STYLES = [{ f: 'Dancing Script', w: 600 }, { f: 'Great Vibes', w: 400 }, { f: 'Dancing Script', w: 600, slant: true }];
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+    await PDFLib.PDFDocument.load(bytes.slice(0));
+    $('work').hidden = false;
+    await ed.load(bytes);
+    $('info').textContent = `${file.name}: ${ed.count} page(s)`;
+    status.className = 'status';
+    sizePad();
+  } catch (err) {
+    setStatus(status, /encrypt/i.test(err.message) ? 'This PDF is password protected or restricted. Unlock it first with the Unlock PDF tool.' : 'Could not open this PDF: ' + err.message, 'err');
+  }
+});
+
+$('mode').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.v;
+  [...$('mode').children].forEach(x => x.classList.toggle('on', x === b));
+  for (const m of ['draw', 'type', 'upload']) $('m-' + m).hidden = m !== mode;
+  if (mode === 'draw') sizePad();
+  if (mode === 'type') { drawStyles(); $('name').focus(); }
+};
+$('ink').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  ink = b.dataset.v;
+  [...$('ink').children].forEach(x => x.classList.toggle('on', x === b));
+  recolour(); drawStyles();
+};
+
+/* Signature pad: smooth strokes, kept as points so they can be redrawn in another colour or size. */
+const pad = $('pad'), pctx = pad.getContext('2d');
+let strokes = [], cur = null;
+function sizePad() {
+  const r = pad.getBoundingClientRect(); if (!r.width) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  pad.width = Math.round(r.width * dpr); pad.height = Math.round(r.height * dpr);
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0); recolour();
+}
+function recolour() {
+  pctx.clearRect(0, 0, pad.width, pad.height);
+  pctx.strokeStyle = ink; pctx.lineCap = pctx.lineJoin = 'round'; pctx.lineWidth = 2.6;
+  for (const s of strokes) line(s);
+}
+function line(s) {
+  pctx.beginPath(); pctx.moveTo(s[0].x, s[0].y);
+  if (s.length === 1) pctx.lineTo(s[0].x + 0.1, s[0].y);
+  for (let i = 1; i < s.length - 1; i++) { const m = { x: (s[i].x + s[i + 1].x) / 2, y: (s[i].y + s[i + 1].y) / 2 }; pctx.quadraticCurveTo(s[i].x, s[i].y, m.x, m.y); }
+  if (s.length > 1) pctx.lineTo(s[s.length - 1].x, s[s.length - 1].y);
+  pctx.stroke();
+}
+const pt = e => { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); cur = [pt(e)]; strokes.push(cur); recolour(); });
+pad.addEventListener('pointermove', e => { if (!cur) return; cur.push(pt(e)); recolour(); });
+const stop = () => { cur = null; };
+pad.addEventListener('pointerup', stop); pad.addEventListener('pointercancel', stop);
+$('clearPad').onclick = () => { strokes = []; recolour(); };
+addEventListener('resize', () => { if (mode === 'draw') sizePad(); });
+
+function drawStyles() {
+  const n = escapeHtml($('name').value.trim() || 'Your name');
+  $('styles').innerHTML = STYLES.map((s, i) => `<button type="button" class="${i === styleIdx ? 'on' : ''}" data-i="${i}" style="font-family:'${s.f}',cursive;font-weight:${s.w};color:${ink};${s.slant ? 'font-style:italic;letter-spacing:.02em' : ''}">${n}</button>`).join('');
+}
+$('name').oninput = drawStyles;
+$('styles').onclick = e => { const b = e.target.closest('button'); if (!b) return; styleIdx = +b.dataset.i; drawStyles(); };
+
+async function signature() {
+  if (mode === 'draw') {
+    if (!strokes.length) throw new Error('Draw your signature in the box first.');
+    return trimCanvas(pad);
+  }
+  if (mode === 'type') {
+    const name = $('name').value.trim(); if (!name) throw new Error('Type your name first.');
+    const s = STYLES[styleIdx];
+    await document.fonts.load(`${s.slant ? 'italic ' : ''}${s.w} 120px "${s.f}"`);
+    const c = document.createElement('canvas'), x = c.getContext('2d'), font = `${s.slant ? 'italic ' : ''}${s.w} 120px "${s.f}", cursive`;
+    x.font = font; c.width = Math.ceil(x.measureText(name).width + 80); c.height = 220;
+    x.font = font; x.fillStyle = ink; x.textBaseline = 'middle'; x.fillText(name, 40, 110);
+    return trimCanvas(c);
+  }
+  const f = $('sigFile').files[0]; if (!f) throw new Error('Choose a photo of your signature first.');
+  const img = await loadImage(f), s = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+  if ($('clean').checked) {
+    // Paper becomes transparent; ink keeps its colour. A soft ramp avoids jagged edges.
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) {
+      const lum = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+      p[i + 3] = Math.max(0, Math.min(255, (205 - lum) * 4));
+    }
+    x.putImageData(d, 0, 0);
+  }
+  return trimCanvas(c);
+}
+
+$('place').onclick = async () => {
+  try {
+    const s = await signature(); if (!s) throw new Error('The signature is empty.');
+    const w = Math.min(170, ed.vw * 0.4);
+    ed.add({ type: 'image', src: s.src, keepRatio: true, w, h: w * s.h / s.w });
+    status.className = 'status';
+  } catch (err) { setStatus(status, err.message, 'err'); }
+};
+$('addDate').onclick = () => ed.add({ type: 'text', text: new Date().toLocaleDateString('en-GB'), size: 12 });
+$('addText').onclick = () => ed.add({ type: 'text', text: 'Your text', size: 12 });
+
+function showProps(it) {
+  $('props').hidden = !it || it.type !== 'text';
+  if (it && it.type === 'text') { $('pSize').value = it.size; $('pColor').value = it.color; }
+}
+$('pSize').oninput = () => ed.sel && ed.update(ed.sel, { size: Math.min(144, Math.max(5, +$('pSize').value || 12)) });
+$('pColor').oninput = () => ed.sel && ed.update(ed.sel, { color: $('pColor').value });
+
+$('go').onclick = async () => {
+  if (!ed.items.length) return setStatus(status, 'Add your signature to the page first.', 'err');
+  $('go').disabled = true;
+  try {
+    setStatus(status, 'Signing…', 'info');
+    const doc = await PDFLib.PDFDocument.load(bytes.slice(0));
+    await ed.apply(doc);
+    const out = await doc.save();
+    downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-signed.pdf');
+    setStatus(status, 'Done! Your signed PDF has been downloaded.', 'ok');
+  } catch (err) { setStatus(status, 'Could not sign this PDF: ' + err.message, 'err'); }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>
