@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR PDF: Make Scanned PDF Searchable (Urdu too) | Toolnest</title>
+<meta name="description" content="Turn a scanned PDF into a searchable PDF you can copy text from. Reads English and Urdu. The scan keeps its exact look. Free and private: nothing is uploaded.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/ocr-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "OCR PDF (Urdu & English)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Turn a scanned PDF into a searchable PDF you can copy text from. Reads English and Urdu. The scan keeps its exact look. Free and private: nothing is uploaded."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does OCR PDF do?", "acceptedAnswer": {"@type": "Answer", "text": "A scanned PDF is only pictures of pages. OCR reads the words in those pictures and adds them as invisible text on top. The pages look the same, but you can now search, select and copy the text."}}, {"@type": "Question", "name": "How good is Urdu OCR?", "acceptedAnswer": {"@type": "Answer", "text": "Clear printed Urdu (Naskh and most Nastaliq book text) reads well. Handwriting, very small text and blurry scans give weaker results. A scan at 300 DPI works best."}}, {"@type": "Question", "name": "Does it change how my PDF looks?", "acceptedAnswer": {"@type": "Answer", "text": "No. The original pages are kept exactly as they are. Only an invisible text layer is added, so the file grows a little."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The OCR engine runs in your browser. The first time, it downloads its language files (a few MB) and then keeps them for next time."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>OCR PDF (Urdu &amp; English)</h1>
+    <p>Make a scanned PDF searchable. Press Ctrl+F to find words and copy text, while the pages look exactly the same as before.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a scanned PDF here or click to choose</strong>
+      <small>One PDF file. It is read on your device, never uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="row">
+        <div class="field"><label for="lang">Language in the document</label>
+          <select id="lang"><option value="eng">English</option><option value="urd">Urdu</option><option value="eng+urd">English and Urdu</option></select>
+        </div>
+        <div class="field"><label for="ranges">Pages (empty = all)</label><input type="text" id="ranges" placeholder="All pages"></div>
+      </div>
+      <div class="row">
+        <label class="check" for="skip"><input type="checkbox" id="skip" checked> Skip pages that already have text</label>
+      </div>
+      <div class="progress" id="bar" hidden><i></i></div>
+      <div class="actions"><button class="btn" id="go">Make searchable &amp; download</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to make a scanned PDF searchable</h2>
+    <ol>
+      <li>Choose your scanned PDF.</li>
+      <li>Pick the language of the document: English, Urdu or both.</li>
+      <li>Click <b>Make searchable &amp; download</b>. Each page is read one by one, so long files take a few minutes.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What does OCR PDF do?</summary><p>A scanned PDF is only pictures of pages. OCR reads the words in those pictures and adds them as invisible text on top. The pages look the same, but you can now search, select and copy the text.</p></details>
+    <details><summary>How good is Urdu OCR?</summary><p>Clear printed Urdu (Naskh and most Nastaliq book text) reads well. Handwriting, very small text and blurry scans give weaker results. A scan at 300 DPI works best.</p></details>
+    <details><summary>Does it change how my PDF looks?</summary><p>No. The original pages are kept exactly as they are. Only an invisible text layer is added, so the file grows a little.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. The OCR engine runs in your browser. The first time, it downloads its language files (a few MB) and then keeps them for next time.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/tesseract/tesseract.min.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status'), bar = $('bar');
+const base = new URL('assets/vendor/tesseract/', location.href).href;
+const DPI = 300;
+let file, bytes, worker = null, workerLang = '', busy = false;
+
+async function getWorker(lang) {
+  if (worker && workerLang === lang) return worker;
+  if (worker) await worker.terminate();
+  setStatus(status, 'Loading the OCR engine and language files (first time only)…', 'info');
+  worker = await Tesseract.createWorker(lang.split('+'), 1, {
+    workerPath: base + 'worker.min.js', corePath: base + 'core', langPath: base + 'lang', gzip: true,
+    logger: m => { if (m.status === 'recognizing text' && progress) progress(m.progress); },
+  });
+  await worker.setParameters({ user_defined_dpi: String(DPI), preserve_interword_spaces: '1' });
+  workerLang = lang;
+  return worker;
+}
+let progress = null;
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+    await PDFLib.PDFDocument.load(bytes.slice(0));
+    const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+    $('info').textContent = `${file.name}: ${pdf.numPages} page(s), ${fmtBytes(file.size)}`;
+    pdf.destroy();
+    $('opts').hidden = false; status.className = 'status';
+  } catch (err) {
+    setStatus(status, /encrypt|password/i.test(err.message + err.name) ? 'This PDF is password protected or restricted. Unlock it first with the Unlock PDF tool.' : 'Could not open this PDF: ' + err.message, 'err');
+  }
+});
+
+/* Visual (what the reader shows) to PDF coordinates, for pages with /Rotate. */
+function mapper(pg) {
+  const b = pg.getCropBox(), r = ((pg.getRotation().angle % 360) + 360) % 360;
+  const vw = r % 180 ? b.height : b.width, vh = r % 180 ? b.width : b.height;
+  const to = (vx, vy) => r === 90 ? [b.x + b.width - vy, b.y + vx] : r === 180 ? [b.x + b.width - vx, b.y + b.height - vy] : r === 270 ? [b.x + vy, b.y + b.height - vx] : [b.x + vx, b.y + vy];
+  return { vw, vh, r, to };
+}
+
+$('go').onclick = async () => {
+  if (busy) return;
+  busy = true; $('go').disabled = true;
+  const t0 = Date.now();
+  try {
+    const doc = await PDFLib.PDFDocument.load(bytes.slice(0));
+    const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+    const total = pdf.numPages, txt = $('ranges').value.trim();
+    const idx = txt ? parseRanges(txt, total) : [...Array(total).keys()];
+    const w = await getWorker($('lang').value);
+    bar.hidden = false;
+    let done = 0, skipped = 0, words = 0;
+    for (const [n, i] of idx.entries()) {
+      const p = await pdf.getPage(i + 1);
+      if ($('skip').checked) {
+        const tc = await p.getTextContent();
+        if (tc.items.reduce((s, it) => s + it.str.trim().length, 0) > 40) { skipped++; continue; }
+      }
+      progress = f => { bar.firstChild.style.width = ((n + f) / idx.length * 100) + '%'; };
+      setStatus(status, `Reading page ${i + 1} (${n + 1} of ${idx.length})…`, 'info');
+      const v = p.getViewport({ scale: 1 }), s = Math.min(DPI / 72, 5000 / Math.max(v.width, v.height));
+      const vp = p.getViewport({ scale: s });
+      const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await p.render({ canvasContext: ctx, viewport: vp }).promise;
+      // Tesseract writes a one-page PDF that holds only invisible text, laid out like the scan.
+      const r = await w.recognize(c, { pdfTitle: 'OCR', pdfTextOnly: true }, { pdf: true, text: true });
+      c.width = c.height = 0;
+      words += (r.data.text || '').split(/\s+/).filter(Boolean).length;
+      const layer = await PDFLib.PDFDocument.load(new Uint8Array(r.data.pdf));
+      const [emb] = await doc.embedPdf(layer, [0]);
+      const pg = doc.getPage(i), m = mapper(pg);
+      const [x, y] = m.to(0, 0);
+      pg.drawPage(emb, { x, y, width: m.vw, height: m.vh, rotate: PDFLib.degrees(m.r) });
+      done++;
+    }
+    pdf.destroy();
+    if (!done) return setStatus(status, skipped ? 'Every page already has text, so nothing needed OCR. Untick "Skip pages that already have text" to read them anyway.' : 'No pages were chosen.', 'warn');
+    const out = await doc.save();
+    downloadBlob(new Blob([out], { type: 'application/pdf' }), baseName(file.name) + '-searchable.pdf');
+    setStatus(status, `Done in ${Math.round((Date.now() - t0) / 1000)} s! ${done} page(s) are now searchable (${words} words found)${skipped ? `, ${skipped} page(s) already had text` : ''}.`, 'ok');
+  } catch (err) { setStatus(status, 'Could not finish OCR: ' + err.message, 'err'); }
+  finally { busy = false; $('go').disabled = false; bar.hidden = true; bar.firstChild.style.width = '0'; progress = null; }
+};
+</script>
+</body>
+</html>
