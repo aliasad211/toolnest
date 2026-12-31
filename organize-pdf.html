@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organize PDF Pages: Reorder, Rotate, Delete Free | Toolnest</title>
+<meta name="description" content="Drag PDF pages into a new order, rotate or delete pages, and combine pages from several PDFs. Free, no signup, and your files never leave your device.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/organize-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Organize PDF Pages", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Drag PDF pages into a new order, rotate or delete pages, and combine pages from several PDFs. Free, no signup, and your files never leave your device."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I combine pages from different PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add several files and their pages appear in one grid, each marked with its file number. Mix them in any order, then save one PDF."}}, {"@type": "Question", "name": "Does rotating or moving pages lower the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are copied as they are. Text stays sharp and selectable, and links and images are kept."}}, {"@type": "Question", "name": "Can I undo a deleted page?", "acceptedAnswer": {"@type": "Answer", "text": "Your original file is never changed. Click Start again and choose the file again to get every page back."}}, {"@type": "Question", "name": "Why can't I open my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "PDFs with a password or editing restrictions must be unlocked first. Use the Unlock PDF tool, then organize the unlocked copy."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens inside your browser, so your PDFs stay on your device."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Organize PDF Pages</h1>
+    <p>See every page, drag them into the right order, turn sideways pages and delete the ones you do not need.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop PDF files here or click to choose</strong>
+      <small>One or more PDFs. Pages from every file appear together.</small>
+      <input type="file" accept="application/pdf" multiple>
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="pe-tools">
+        <label class="btn secondary small" for="more">Add more PDFs<input type="file" id="more" accept="application/pdf" multiple hidden></label>
+        <button type="button" class="btn secondary small" id="rotAll">Rotate all</button>
+        <button type="button" class="btn secondary small" id="reverse">Reverse order</button>
+      </div>
+      <p class="hint">Drag a page to move it. On a phone, press and hold a page for a moment, then drag.</p>
+      <div class="org-grid" id="grid"></div>
+      <div class="actions">
+        <button class="btn" id="go">Save &amp; download</button>
+        <button class="btn secondary" id="clear">Start again</button>
+      </div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to organize PDF pages</h2>
+    <ol>
+      <li>Choose one or more PDF files. Every page shows as a small picture.</li>
+      <li>Drag pages into the order you want. Use the buttons on a page to rotate or delete it.</li>
+      <li>Click <b>Save &amp; download</b> to get the new PDF.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Can I combine pages from different PDFs?</summary><p>Yes. Add several files and their pages appear in one grid, each marked with its file number. Mix them in any order, then save one PDF.</p></details>
+    <details><summary>Does rotating or moving pages lower the quality?</summary><p>No. Pages are copied as they are. Text stays sharp and selectable, and links and images are kept.</p></details>
+    <details><summary>Can I undo a deleted page?</summary><p>Your original file is never changed. Click <b>Start again</b> and choose the file again to get every page back.</p></details>
+    <details><summary>Why can't I open my PDF?</summary><p>PDFs with a password or editing restrictions must be unlocked first. Use the Unlock PDF tool, then organize the unlocked copy.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. Everything happens inside your browser, so your PDFs stay on your device.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+setupPdfJs();
+const $ = id => document.getElementById(id);
+const status = $('status'), grid = $('grid');
+let files = [], pages = [], nextKey = 1, busy = false;
+
+async function addFiles(list) {
+  const pdfs = list.filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+  if (!pdfs.length) return setStatus(status, 'Please choose PDF files.', 'err');
+  for (const f of pdfs) {
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    try { await PDFLib.PDFDocument.load(bytes.slice(0)); }
+    catch (err) {
+      setStatus(status, /encrypt/i.test(err.message) ? `${f.name} is password protected or restricted. Unlock it first with the Unlock PDF tool.` : `Could not open ${f.name}: ${err.message}`, 'err');
+      continue;
+    }
+    setStatus(status, `Reading ${f.name}…`, 'info');
+    const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+    const fi = files.push({ name: f.name, bytes }) - 1;
+    const added = [];
+    for (let i = 0; i < pdf.numPages; i++) { const p = { f: fi, i, rot: 0, key: nextKey++, thumb: '' }; pages.push(p); added.push(p); }
+    $('opts').hidden = false; draw();
+    for (const p of added) {
+      const pg = await pdf.getPage(p.i + 1), v = pg.getViewport({ scale: 1 });
+      const vp = pg.getViewport({ scale: 300 / Math.max(v.width, v.height) });
+      const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      p.thumb = c.toDataURL('image/jpeg', 0.8);
+      const img = grid.querySelector(`[data-key="${p.key}"] img`); if (img) img.src = p.thumb;
+    }
+    pdf.destroy();
+  }
+  info();
+}
+
+function info() {
+  if (!pages.length) { $('opts').hidden = true; return; }
+  $('info').textContent = `${pages.length} page(s) from ${files.length} file(s).`;
+  status.className = 'status';
+}
+
+const BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="85" height="110"><rect width="85" height="110" fill="#f4f1ea"/></svg>');
+function draw() {
+  const many = files.length > 1;
+  grid.innerHTML = pages.map((p, n) => `<div class="org-card" data-key="${p.key}">
+    ${many ? `<span class="org-file" title="${escapeHtml(files[p.f].name)}">${p.f + 1}</span>` : ''}
+    <div class="org-thumb"><img src="${p.thumb || BLANK}" alt="Page ${n + 1}" style="transform:rotate(${p.rot}deg)${p.rot % 180 ? ';max-height:110px' : ''}"></div>
+    <div class="org-meta"><b>${n + 1}</b><span class="org-acts">
+      <button type="button" data-a="left" aria-label="Move page ${n + 1} earlier">${svgIcon('chevron-left', 16)}</button>
+      <button type="button" data-a="right" aria-label="Move page ${n + 1} later">${svgIcon('chevron-right', 16)}</button>
+      <button type="button" data-a="rot" aria-label="Rotate page ${n + 1}">${svgIcon('rotate-cw', 16)}</button>
+      <button type="button" data-a="del" class="del" aria-label="Delete page ${n + 1}">${svgIcon('trash-2', 16)}</button>
+    </span></div></div>`).join('');
+  info();
+}
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const n = pages.findIndex(p => p.key === +b.closest('.org-card').dataset.key), p = pages[n];
+  if (b.dataset.a === 'rot') p.rot = (p.rot + 90) % 360;
+  if (b.dataset.a === 'del') pages.splice(n, 1);
+  if (b.dataset.a === 'left' && n > 0) [pages[n - 1], pages[n]] = [pages[n], pages[n - 1]];
+  if (b.dataset.a === 'right' && n < pages.length - 1) [pages[n + 1], pages[n]] = [pages[n], pages[n + 1]];
+  draw();
+  const again = grid.querySelector(`[data-key="${p.key}"] button[data-a="${b.dataset.a}"]`); if (again) again.focus();
+});
+
+/* Drag to reorder. Mouse: drag straight away. Touch: press and hold first, so the page can still scroll. */
+let drag = null;
+grid.addEventListener('pointerdown', e => {
+  const card = e.target.closest('.org-card');
+  if (!card || e.target.closest('button') || e.button > 0) return;
+  drag = { card, id: e.pointerId, x: e.clientX, y: e.clientY, on: false, touch: e.pointerType !== 'mouse' };
+  if (drag.touch) drag.timer = setTimeout(() => start(e.clientX, e.clientY), 350);
+  else e.preventDefault();
+});
+function start(x, y) {
+  if (!drag || drag.on) return;
+  drag.on = true;
+  const r = drag.card.getBoundingClientRect();
+  drag.dx = x - r.left; drag.dy = y - r.top;
+  drag.ghost = drag.card.cloneNode(true);
+  drag.ghost.classList.add('ghost'); drag.ghost.style.width = r.width + 'px';
+  document.body.appendChild(drag.ghost);
+  drag.card.classList.add('dragging');
+  try { drag.card.setPointerCapture(drag.id); } catch {}
+  if (navigator.vibrate && drag.touch) navigator.vibrate(15);
+  follow(x, y);
+}
+function follow(x, y) {
+  drag.ghost.style.left = x - drag.dx + 'px'; drag.ghost.style.top = y - drag.dy + 'px';
+  const over = document.elementFromPoint(x, y), t = over && over.closest('.org-card');
+  if (t && t !== drag.card && t.parentNode === grid) {
+    const r = t.getBoundingClientRect(), after = x > r.left + r.width / 2;
+    grid.insertBefore(drag.card, after ? t.nextSibling : t);
+  }
+}
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const far = Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8;
+  if (!drag.on) {
+    if (drag.touch) { if (far) { clearTimeout(drag.timer); drag = null; } return; }
+    if (far) start(e.clientX, e.clientY); else return;
+  }
+  follow(e.clientX, e.clientY);
+});
+grid.addEventListener('touchmove', e => { if (drag && drag.on) e.preventDefault(); }, { passive: false });
+function end() {
+  if (!drag) return;
+  clearTimeout(drag.timer);
+  if (drag.on) {
+    drag.ghost.remove();
+    const order = [...grid.children].map(c => +c.dataset.key);
+    pages.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+    draw();
+  }
+  drag = null;
+}
+addEventListener('pointerup', end);
+addEventListener('pointercancel', end);
+
+setupDrop($('drop'), fs => { files = []; pages = []; addFiles(fs); });
+$('more').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+$('rotAll').onclick = () => { pages.forEach(p => { p.rot = (p.rot + 90) % 360; }); draw(); };
+$('reverse').onclick = () => { pages.reverse(); draw(); };
+$('clear').onclick = () => { files = []; pages = []; grid.innerHTML = ''; $('opts').hidden = true; status.className = 'status'; };
+
+$('go').onclick = async () => {
+  if (busy) return;
+  if (!pages.length) return setStatus(status, 'There are no pages left. Add a PDF first.', 'err');
+  busy = true; $('go').disabled = true;
+  try {
+    setStatus(status, 'Building your PDF…', 'info');
+    const out = await PDFLib.PDFDocument.create();
+    const src = await Promise.all(files.map(f => PDFLib.PDFDocument.load(f.bytes.slice(0))));
+    for (const p of pages) {
+      const [cp] = await out.copyPages(src[p.f], [p.i]);
+      if (p.rot) cp.setRotation(PDFLib.degrees((cp.getRotation().angle + p.rot) % 360));
+      out.addPage(cp);
+    }
+    const bytes = await out.save();
+    downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(files[0].name) + '-organized.pdf');
+    setStatus(status, `Done! Your PDF has ${pages.length} page(s), ${fmtBytes(bytes.length)}.`, 'ok');
+  } catch (err) { setStatus(status, 'Could not save the PDF: ' + err.message, 'err'); }
+  finally { busy = false; $('go').disabled = false; }
+};
+</script>
+</body>
+</html>

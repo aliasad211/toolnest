@@ -10,6 +10,7 @@ const TOOLS = [
   { href: 'sign-pdf.html', ic: 'signature', name: 'Sign PDF', cat: 'pdf', desc: 'Draw, type or upload your signature and place it on a PDF.' },
   { href: 'pdf-to-image.html', ic: 'images', name: 'PDF to JPG / PNG', cat: 'pdf', desc: 'Save every PDF page as a sharp image.' },
   { href: 'split-pdf.html', ic: 'scissors', name: 'Split / Remove PDF Pages', cat: 'pdf', desc: 'Extract pages, remove pages or split every page.' },
+  { href: 'organize-pdf.html', ic: 'grid-3x3', name: 'Organize PDF Pages', cat: 'pdf', desc: 'Reorder, rotate and delete pages, or mix pages from several PDFs.' },
   { href: 'rotate-pdf.html', ic: 'rotate-cw', name: 'Rotate PDF', cat: 'pdf', desc: 'Fix pages that came out sideways.' },
   { href: 'pdf-watermark.html', ic: 'stamp', name: 'Add Watermark to PDF', cat: 'pdf', desc: 'Stamp text or a logo on every page, in English or Urdu.' },
   { href: 'add-page-numbers-pdf.html', ic: 'list-ordered', name: 'Add Page Numbers to PDF', cat: 'pdf', desc: 'Number pages for assignments, theses and reports.' },
@@ -33,6 +34,7 @@ const CATS = { pdf: 'PDF Tools', image: 'Image Tools', ai: 'AI & Video Tools', s
 const ICONS = {
   'file-pen-line': '<path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/> <path d="M14.487 7.858A1 1 0 0 1 14 7V2"/> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/> <path d="M8 18h1"/>',
   'signature': '<path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/> <path d="M3 21h18"/>',
+  'grid-3x3': '<rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/> <path d="M9 3v18"/> <path d="M15 3v18"/>',
   'chevron-left': '<path d="m15 18-6-6 6-6"/>',
   'move': '<path d="M12 2v20"/> <path d="m15 19-3 3-3-3"/> <path d="m19 9 3 3-3 3"/> <path d="M2 12h20"/> <path d="m5 9-3 3 3 3"/> <path d="m9 5 3-3 3 3"/>',
   'trash-2': '<path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
