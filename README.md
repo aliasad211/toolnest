@@ -18,7 +18,7 @@ python3 -m http.server 8765
 | Path | What it is |
 |---|---|
 | `index.html` | Home page; tool cards come from the `TOOLS` list in `assets/common.js` |
-| PDF tools | `merge-pdf`, `split-pdf`, `compress-pdf`, `rotate-pdf`, `pdf-to-image`, `image-to-pdf`, `pdf-watermark`, `add-page-numbers-pdf`, `protect-pdf`, `pdf-to-text` (pdf-lib, pdf.js) |
+| PDF tools | `merge-pdf`, `split-pdf`, `compress-pdf`, `rotate-pdf`, `pdf-to-image`, `image-to-pdf`, `pdf-watermark`, `add-page-numbers-pdf`, `protect-pdf`, `pdf-to-text`, `edit-pdf`, `sign-pdf`, `organize-pdf`, `crop-pdf`, `unlock-pdf` (qpdf), `grayscale-pdf`, `ocr-pdf` (Tesseract) (pdf-lib, pdf.js) |
 | Image tools | `image-compressor`, `image-resizer`, `crop-image`, `jpg-to-png`, `png-to-jpg`, `webp-converter`, `image-watermark`, `blur-image`, `face-blur`, `image-color-picker`, `favicon-generator`, `image-to-base64`, `add-film-grain` |
 | AI image tools | `background-remover`, `passport-photo-maker`, `image-to-text` (Urdu/English OCR) |
 | `ai-image-metadata-remover.html`, `video-metadata-remover.html` | AI/C2PA/EXIF cleaners (ffmpeg.wasm for video) |
@@ -26,10 +26,11 @@ python3 -m http.server 8765
 | `about/privacy/terms/contact.html` | Pages AdSense needs |
 | `assets/imgkit.js` | Shared image code: resize, blur, crop box, region editor |
 | `assets/pdf-encrypt.js` | AES-256 PDF password protection |
+| `assets/pdfedit.js` | Page editor for Sign PDF and Edit PDF: place, move and resize text, images and signatures |
 | `assets/bgremove.js` | Background removal (transformers.js) |
 | `assets/fonts/` | Inter and Inter Tight (SIL OFL), Latin only, served locally |
 | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png` | Site icons (green logo) |
-| `assets/vendor/` | Libraries stored locally (pdf-lib, pdf.js, JSZip, exifr, ffmpeg, tesseract + Urdu/English data, MediaPipe face detector) |
+| `assets/vendor/` | Libraries stored locally (pdf-lib, pdf.js, JSZip, exifr, ffmpeg, tesseract + Urdu/English data, MediaPipe face detector, qpdf for Unlock PDF) |
 
 ### Downloaded at run time (not stored here)
 
