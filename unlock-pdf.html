@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock PDF: Remove PDF Password Free | Toolnest</title>
+<meta name="description" content="Remove the password from a PDF you can open, or lift printing and copying limits. Free, private and fast: the file is unlocked on your device, never uploaded.">
+<link rel="canonical" href="https://toolnest-pk.vercel.app/unlock-pdf.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14523f">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unlock PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Remove the password from a PDF you can open, or lift printing and copying limits. Free, private and fast: the file is unlocked on your device, never uploaded."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you unlock a PDF if I forgot the password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You need the open password. Toolnest does not guess or break passwords. Bank statements often use your CNIC number or date of birth, so check the email that came with the file."}}, {"@type": "Question", "name": "What does unlocking remove?", "acceptedAnswer": {"@type": "Answer", "text": "It removes the open password and the limits on printing, copying and editing. Text, images, links and page quality stay exactly the same."}}, {"@type": "Question", "name": "Is it legal to unlock a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Only unlock files that belong to you or that you have permission to change, such as your own bank statement or a form you received."}}, {"@type": "Question", "name": "Is my file or password uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF and the password stay in your browser. Unlocking runs on your device with qpdf, a trusted open-source PDF library."}}]}]</script>
+<!-- Google AdSense: paste your AdSense <script> tag here -->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container narrow">
+  <section class="tool-hero">
+    <h1>Unlock PDF</h1>
+    <p>Remove the password from a PDF you are allowed to open, so it opens straight away next time. Printing and copying limits are removed too.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop" id="drop">
+      <strong>Drop a PDF here or click to choose</strong>
+      <small>One PDF file. It is unlocked on your device, never uploaded.</small>
+      <input type="file" accept="application/pdf">
+    </div>
+    <div id="opts" hidden>
+      <p id="info"></p>
+      <div class="row" id="pwRow">
+        <div class="field"><label for="pw">PDF password</label><input type="password" id="pw" autocomplete="current-password" placeholder="The password you use to open it"></div>
+        <label class="check" for="show"><input type="checkbox" id="show"> Show password</label>
+      </div>
+      <div class="actions"><button class="btn" id="go">Unlock &amp; download</button></div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="ad-slot">Advertisement</div>
+
+  <article class="content">
+    <h2>How to remove a password from a PDF</h2>
+    <ol>
+      <li>Choose the locked PDF.</li>
+      <li>Type the password you normally use to open it. Files that only block printing or copying need no password.</li>
+      <li>Click <b>Unlock &amp; download</b>. The new copy opens without a password.</li>
+    </ol>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Can you unlock a PDF if I forgot the password?</summary><p>No. You need the open password. Toolnest does not guess or break passwords. Bank statements often use your CNIC number or date of birth, so check the email that came with the file.</p></details>
+    <details><summary>What does unlocking remove?</summary><p>It removes the open password and the limits on printing, copying and editing. Text, images, links and page quality stay exactly the same.</p></details>
+    <details><summary>Is it legal to unlock a PDF?</summary><p>Only unlock files that belong to you or that you have permission to change, such as your own bank statement or a form you received.</p></details>
+    <details><summary>Is my file or password uploaded?</summary><p>No. The PDF and the password stay in your browser. Unlocking runs on your device with qpdf, a trusted open-source PDF library.</p></details>
+    <h2>Related tools</h2>
+    <div class="related" id="related"></div>
+  </article>
+
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/vendor/qpdf/qpdf.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const status = $('status');
+let file, bytes, needsPw = false;
+
+/* Runs qpdf with a fresh copy each time, which keeps one run from affecting the next. */
+async function qpdf(args, input) {
+  const log = [];
+  const q = await Module({ locateFile: () => 'assets/vendor/qpdf/qpdf.wasm', print: t => log.push(t), printErr: t => log.push(t) });
+  q.FS.writeFile('/in.pdf', input);
+  let code;
+  try { code = q.callMain(args); } catch (e) { code = e && typeof e.status === 'number' ? e.status : 1; }
+  let out = null;
+  try { out = q.FS.readFile('/out.pdf'); } catch {}
+  return { code, log: log.join('\n'), out };
+}
+
+setupPdfJs();
+/* pdf.js tells us reliably whether a password is needed and whether a typed password is right. */
+async function openWith(password) {
+  try { const d = await pdfjsLib.getDocument({ data: bytes.slice(0), password }).promise; d.destroy(); return 'ok'; }
+  catch (err) {
+    if (err.name !== 'PasswordException') throw err;
+    return err.code === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD ? 'wrong' : 'needs';
+  }
+}
+
+setupDrop($('drop'), async fs => {
+  file = fs[0];
+  if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') return setStatus(status, 'Please choose a PDF file.', 'err');
+  $('opts').hidden = true;
+  setStatus(status, 'Checking the PDF…', 'info');
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+    needsPw = (await openWith('')) !== 'ok';
+    if (!needsPw) {
+      // qpdf --is-encrypted: 0 = encrypted (limits only, as it opened without a password), 2 = not encrypted.
+      const r = await qpdf(['--is-encrypted', '/in.pdf'], bytes);
+      if (r.code !== 0) return setStatus(status, 'This PDF is not locked. It has no password and no printing or copying limits.', 'ok');
+    }
+    $('pwRow').hidden = !needsPw;
+    $('info').textContent = needsPw
+      ? `${file.name} (${fmtBytes(file.size)}) needs a password to open.`
+      : `${file.name} (${fmtBytes(file.size)}) opens without a password but limits printing, copying or editing. Click the button to remove those limits.`;
+    $('opts').hidden = false; status.className = 'status';
+    if (needsPw) $('pw').focus();
+  } catch (err) { setStatus(status, 'Could not read this PDF: ' + err.message, 'err'); }
+});
+$('show').onchange = () => { $('pw').type = $('show').checked ? 'text' : 'password'; };
+$('pw').onkeydown = e => { if (e.key === 'Enter') $('go').click(); };
+
+$('go').onclick = async () => {
+  const pw = $('pw').value;
+  if (needsPw && !pw) return setStatus(status, 'Type the password first.', 'err');
+  $('go').disabled = true;
+  try {
+    setStatus(status, 'Unlocking…', 'info');
+    const args = ['--decrypt', '/in.pdf', '/out.pdf'];
+    if (needsPw) args.unshift('--password=' + pw);
+    if (needsPw && await openWith(pw) !== 'ok') return setStatus(status, 'That password is not right. Check capital letters and try again.', 'err');
+    const r = await qpdf(args, bytes);
+    if (!r.out || (r.code !== 0 && r.code !== 3)) throw new Error(r.log.split('\n')[0] || 'qpdf stopped with code ' + r.code);
+    downloadBlob(new Blob([r.out], { type: 'application/pdf' }), baseName(file.name) + '-unlocked.pdf');
+    setStatus(status, 'Done! The unlocked PDF opens without a password and has no printing or copying limits.', 'ok');
+  } catch (err) { setStatus(status, 'Could not unlock this PDF: ' + err.message, 'err'); }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>
